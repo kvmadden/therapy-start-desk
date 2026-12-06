@@ -1,6 +1,6 @@
 # GLP-1 Start Desk
 
-Live: [glp1.kvmadden.com](https://glp1.kvmadden.com)
+Case study and live desk: [kvmadden.com/glp1](https://kvmadden.com/glp1)
 
 **The insight.** Money and supply were the leading reasons in one review of adults with overweight or obesity who discontinued injectable semaglutide or tirzepatide, without type 2 diabetes. In one health system's chart review of 288 people who stopped, 47.6% stopped for financial reasons (a denial, a coupon that ended, the cost) and 11.8% for shortage, against 14.6% for side effects ([Gasoyan et al., Obesity, December 2025](https://pubmed.ncbi.nlm.nih.gov/41039650/)). Each of those breaks has a date. Every step up is a new strength, so it needs a new prescription, often a new approval, sometimes stock the store does not carry. The prescriber and the plan each see part of that. In my experience the pharmacy often sees these breaks before the next fill. That is a hypothesis about the workflow, not a measured advantage.
 
