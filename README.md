@@ -1,4 +1,6 @@
-# GLP-1 Start Desk
+# Therapy Start Desk
+
+A pharmacist work list for the first 12 weeks of GLP-1 therapy, built on 32 synthetic patients.
 
 Case study and live desk: [kvmadden.com/glp1](https://kvmadden.com/glp1)
 
