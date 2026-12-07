@@ -27,7 +27,7 @@ function Masthead({ tab, note }) {
   return (
     <header className="a-mast">
       <div className="a-mast-in">
-        <a className="a-title" href="#/why">GLP-1 Start Desk</a>
+        <a className="a-title" href="#/why">Therapy Start Desk</a>
         <nav className="a-nav" aria-label="Sections">
           {TABS.map((t) => <a key={t.key} href={`#/${t.key}`} className={tab === t.key ? 'on' : ''} aria-current={tab === t.key ? 'page' : undefined}>{t.label}</a>)}
         </nav>

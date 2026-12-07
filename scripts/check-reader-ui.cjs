@@ -13,7 +13,7 @@ async function checkMasthead(page, width) {
     await page.evaluate(() => document.fonts.ready)
     const current = page.locator('.a-nav a[aria-current="page"]')
     assert.equal(await current.getAttribute('href'), '#/' + route)
-    assert.equal(await page.title(), 'GLP-1 Start Desk · ' + await current.innerText())
+    assert.equal(await page.title(), 'Therapy Start Desk · ' + await current.innerText())
     for (const link of await page.locator('.a-mast a').all()) {
       const rect = await link.boundingBox()
       assert.ok(rect.width >= 44 && rect.height >= 44, 'Masthead touch target')
