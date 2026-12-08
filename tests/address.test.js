@@ -13,6 +13,11 @@ describe('the desk address', () => {
     expect(rule.destination).toBe('https://kvmadden.com/therapy-start/desk/:path*');
     expect(rule.permanent).toBe(true);
   });
+  it('redirects the bare old address too, since /:path* does not match the root on Vercel', () => {
+    const root = (vercel.redirects || []).find((r) => r.source === '/' && (r.has || []).some((h) => h.value === 'glp1.kvmadden.com'));
+    expect(root?.destination).toBe('https://kvmadden.com/therapy-start/desk/');
+    expect(root?.permanent).toBe(true);
+  });
   it('keeps serving the base path on its own host so the kvmadden.com proxy has a target', () => {
     expect(vercel.rewrites).toContainEqual({ source: '/therapy-start/desk/:path*', destination: '/:path*' });
   });
