@@ -715,6 +715,7 @@ section.ladder li.quiet .ltrack i { background: var(--quiet); }
   .a-original-fax[open] > summary { padding-right: 9rem; }
   .a-original-fax .a-faxwrap { position: static; }
   .a-original-fax .a-stamp { top: 8px; bottom: auto; right: 8px; font-size: var(--fs-small); padding: 4px 8px; transform: rotate(-3deg); }
+  .a-dana .a-stage-col > .a-faxwrap .a-stamp, .a-dana .a-wide-only { display: none; }
 }
 
 /* Landing: the lead fills the first screen, so the next chapter starts below the fold. */

@@ -1,4 +1,4 @@
-// One screen for sharing: Dana's dose request fax beside the next shift's check on the reply.
+// One screen for sharing: Dana's automatic dose request fax beside the next shift's check on the reply.
 // Reached with ?showcase=1. Fictional patient, nothing saved.
 import React, { useEffect } from 'react';
 import { FaxSheet, HandoffStatus, handoffChecks } from './Today.jsx';
@@ -39,13 +39,13 @@ export default function Showcase({ data }) {
   return (
     <div className="a-stage a-showcase">
       <section className="a-stage-col" aria-labelledby="showcase-title">
-        <p className="a-kicker a-stage-step">Today · Fax the prescriber</p>
-        <h1 className="a-dtitle" id="showcase-title">Ask Dana’s prescriber which dose to fill</h1>
+        <p className="a-kicker a-stage-step">Today · Sent automatically</p>
+        <h1 className="a-dtitle" id="showcase-title">Dana’s dose request went out on its own</h1>
         <p className="a-stand">Dana’s last fill suggests <strong>{d.a.nextFillDay} days of {d.prod.brand} left.</strong> No prescription is on file for the next strength.</p>
-        <FaxSheet fax={d.fax} />
+        <FaxSheet fax={d.fax} sent="auto" />
       </section>
       <section className="a-stage-col a-stage-next" aria-labelledby="showcase-next">
-        <p className="a-kicker a-stage-step">Next shift · Check the reply</p>
+        <p className="a-kicker a-stage-step">Next shift · Only if no reply</p>
         <div className="a-block a-handoff">
           <header><h3 id="showcase-next">Next-shift check</h3><span>Staff record · {entry.caseId}</span></header>
           <HandoffStatus entry={entry} />

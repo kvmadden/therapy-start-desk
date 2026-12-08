@@ -6,8 +6,8 @@ import { faxEvidence } from '../src/ui/faxEvidence.js';
 
 const patient = data.patients['G-301'];
 const day = data.store.today;
-const enteredAt = '2026-11-24T18:00:00.000Z';
-const checkedAt = '2026-11-25T16:00:00.000Z';
+const enteredAt = '2026-12-15T18:00:00.000Z';
+const checkedAt = '2026-12-16T16:00:00.000Z';
 const request = newEntry(patient, day, enteredAt, 'Electronic');
 const order = electronicMessages(patient, request).find(item => item.id === 'next').message;
 

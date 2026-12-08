@@ -6,8 +6,8 @@ import { deskStorageKey } from './deskStorage.js';
 
 export const DANA_ID = 'G-301';
 export const STAFF = 'RPh-07';
-// A technician sends Dana's routine dose request. A pharmacist checks the signed reply.
-export const DANA_STAFF = 'CPhT-07';
+// The system sends Dana's routine dose request on its own. A person checks the reply.
+export const DANA_STAFF = 'automatic send';
 
 // Days count from the demo date. The next shift checks for the reply the next day, or the day before runout if sooner.
 export const replyCheckDay = (patient) => Math.max(0, Math.min(1, patient.analysis.nextFillDay - 1));
@@ -18,7 +18,7 @@ export function newEntry(patient, day, enteredAt, channel = 'Fax') {
     caseId: patient.id,
     encounterDate: day,
     enteredAt,
-    role: 'Technician',
+    role: 'System',
     staffId: DANA_STAFF,
     channel,
     recipient: [patient.prescriber.name, patient.prescriber.practice].join(', '),
@@ -105,9 +105,6 @@ export function addReplyCheck(entry, result, checkedAt, source = 'fax', evidence
 export function readHandoff(saved, patient, day) {
   if (!saved || !validTime(saved.enteredAt)) return null;
   const fax = newEntry(patient, day, saved.enteredAt, saved.channel === 'Electronic' ? 'Electronic' : 'Fax');
-  // This exact question shipped with Dana’s original encounter. Keep its wording on the recorded request.
-  const originalQuestion = 'Based on the last fill, we estimate the Wegovy 0.25\u00a0mg supply runs out in 2 days. The scheduled step in week 5 is 0.5\u00a0mg weekly. Please send a prescription for that dose if you agree, or tell us to keep 0.25\u00a0mg.';
-  if (patient.id === DANA_ID && day === '2026-11-24' && saved.question === originalQuestion) fax.question = originalQuestion;
   if (!Object.keys(fax).every(field => saved[field] === fax[field])) return null;
   let entry = { ...fax, checks: [] };
   for (const check of Array.isArray(saved.checks) ? saved.checks : []) {

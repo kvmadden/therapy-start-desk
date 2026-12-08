@@ -65,8 +65,8 @@ export function outreachOptions(p, previous) {
       ];
     case 'pa':
       return [
-        option('faxed', 'Update request faxed', `Check the plan response for ${strength} mg before the next fill.`),
-        option('unconfirmed', 'Fax transmission unconfirmed', `Verify fax delivery with ${p.prescriber.name} before checking the plan response.`, false),
+        option('faxed', 'Nothing yet, request delivered', `The plan response for ${strength} mg is checked automatically before the next fill. A technician steps in only if the plan denies it.`),
+        option('unconfirmed', 'Fax did not go through', `Verify fax delivery with ${p.prescriber.name} before checking the plan response.`, false),
       ];
     default:
       return [];
@@ -92,7 +92,7 @@ export function advanceOutreach(p, previous, selection, enteredAt) {
   const staff = previous ? SHIFT_STAFF : STAFF;
   const event = { id, label: choice.label, enteredAt, staff, caseDay: previous ? 1 : 0, ...(source && { source }) };
   return {
-    ...choice, caseId: p.id, type: action.type ?? action.kind, enteredAt, staff, owner: 'Next-shift pharmacist',
+    ...choice, caseId: p.id, type: action.type ?? action.kind, enteredAt, staff, owner: action.type === 'pa' ? 'System' : 'Next-shift pharmacist',
     complete: Boolean(choice.complete || previous?.complete), resolved: Boolean(source),
     history: [...(previous?.history || []), event],
   };

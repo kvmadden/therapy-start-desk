@@ -10,6 +10,22 @@ export { DANA_ID };
 export const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
 export const DANA_REQUEST = `#/desk?p=${DANA_ID}`;
 
+// Routine requests go out on their own: the next-strength or refill prescription and the approval update.
+// A person steps in only when the reply is late, needs a choice, or the plan denies it. Clinical faxes stay with the pharmacist.
+const AUTO_TYPES = ['step', 'renew', 'pa'];
+export const autoSent = (a) => a.action.kind === 'fax' && AUTO_TYPES.includes(a.action.type);
+export function autoTitle(a) {
+  if (!autoSent(a)) return a.action.title;
+  if (a.action.type === 'pa') return 'The system asked the prescriber to update the prior authorization';
+  return `The system requested the ${a.action.type === 'step' ? a.next : a.current}\u00a0mg prescription`;
+}
+export function autoNote(a) {
+  const check = dateLabel(Math.max(0, Math.min(1, a.nextFillDay - 1)));
+  return a.action.type === 'pa'
+    ? 'A technician steps in only if the plan denies it.'
+    : `A technician steps in only if no reply arrives by ${check}, or if the reply needs a choice.`;
+}
+
 // Each patient's next break and the day it hits.
 export function breakPoints(data) {
   return data.order.map((id) => data.patients[id]).map((p) => ({ p, b: breakOf(p.analysis, 0) })).filter((x) => x.b);
@@ -146,12 +162,12 @@ export function useDesk(data, initial, handoff) {
     open(DANA_ID);
     handoff.check(...args);
   } };
-  const left = all.filter((x) => x.analysis.priority === 'now' && !done[x.id]).length;
+  const left = all.filter((x) => x.analysis.priority === 'now' && !done[x.id] && !autoSent(x.analysis)).length;
   const open = (id) => { setSelected(id); setSheet(true); };
   return { all, view, groups, filter, setFilter, barrier, setBarrier, done, handoff: sheetHandoff, markDone, records, saved, recordOutreach, sel: p?.id, open, sheet, close: () => setSheet(false), left, p };
 }
 
-export const headline = (left) => (left ? `${left} ${left === 1 ? 'patient needs' : 'patients need'} a call or fax today` : 'Today’s calls and faxes are logged');
+export const headline = (left) => (left ? `${left} ${left === 1 ? 'start needs' : 'starts need'} a person today` : 'No start needs a person today');
 
 // Everything the detail pane shows for one patient, as plain values.
 export function detailOf(p, data, done) {
@@ -159,7 +175,8 @@ export function detailOf(p, data, done) {
   const prod = data.products[p.product];
   const k = KIND[a.action.kind];
   const lines = [...script(p, a, prod), ...a.say].filter(Boolean);
-  const verb = a.action.kind === 'fax' ? 'Mark fax as sent' : a.action.kind === 'hold' ? 'Patient and prescriber reached' : 'Mark called';
+  const auto = autoSent(a);
+  const verb = auto ? 'Record the prescriber’s reply' : a.action.kind === 'fax' ? 'Mark fax as sent' : a.action.kind === 'hold' ? 'Patient and prescriber reached' : 'Mark called';
   const sayLabel = a.action.kind === 'hold' ? 'Call the patient first' : a.action.type === 'restart' ? 'Confirm with the patient first' : a.action.kind === 'fax' ? 'Then tell the patient' : 'What to say';
   const when = a.action.by == null ? null : a.action.by <= 0 ? 'Today' : `By ${dayName(a.action.by)}`;
   const quiet = a.action.kind === 'none' && lines.length === 0 ? `The desk looks again on ${dateLabel(Math.max(1, (a.stepDueDay ?? a.nextFillDay) - 3))}, three days before the next fill.` : null;
@@ -167,7 +184,7 @@ export function detailOf(p, data, done) {
   const faxRefs = `Days covered since the first fill: ${a.coverage.covered} of ${a.coverage.elapsed}.${a.coverage.gapDays > 0 ? ` Recorded fills leave a ${a.coverage.gapDays}-day gap.` : ''} Last side-effect check: ${a.lastReport ? `${dateLabel(a.lastReport.day)}, ${plain(a.lastReport).length ? plain(a.lastReport).map((e) => `${EFFECT_LABEL[e.key].toLowerCase()} (${e.level})`).join(', ') : 'none reported'}` : 'none yet'}.`;
   const fax = a.action.kind === 'fax' ? {
     to: `${p.prescriber.name}, ${p.prescriber.practice}`,
-    from: 'Pharmacist, example pharmacy',
+    from: 'Example pharmacy',
     re: `${p.name}, ${p.age}. ${prod.brand} ${a.current} mg weekly, week ${a.week}`,
     ask: a.action.ask,
     reply: a.action.reply || ['Agree, prescription sent', 'Keep current dose', 'Call me'],
@@ -198,7 +215,7 @@ export function detailOf(p, data, done) {
     };
   const ladderFoot = `Label steps ${prod.steps.join(', ')} mg, at least 4 weeks each. Prescriber's target ${p.target} mg.`;
   return {
-    a, prod, k, lines, verb, sayLabel, when, quiet, fax, isDone: !!done[p.id], doneAt: done[p.id],
+    a, prod, k, lines, verb, auto, autoNote: auto ? autoNote(a) : null, title: autoTitle(a), sayLabel, when, quiet, fax, isDone: !!done[p.id], doneAt: done[p.id],
     effects: { tone: effTone, label: effLabel, flags: flags.map((e) => EFFECT_LABEL[e.key]), list: effects.map((e) => ({ key: e.key, label: EFFECT_LABEL[e.key], level: e.level })), note: effNote, none: effNone },
     fill, ladderFoot, ladderHeld: held || a.action.type === 'restart', cite: a.action.cite, schedule: prod.schedule, missedRule: prod.missedRule, missedCite: prod.missedCite,
   };

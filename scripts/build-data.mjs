@@ -5,7 +5,7 @@ import { analyze, todayList, mustToday, deskPriority, WINDOW_WEEKS, FAX_LEAD_DAY
 import { PRODUCTS } from '../src/engine/labels.js';
 import { SOURCES } from '../src/engine/sources.js';
 
-const TODAY_ISO = '2026-11-24';
+const TODAY_ISO = '2026-12-15';
 const weekday = new Date(TODAY_ISO).getUTCDay();
 const root = new URL('..', import.meta.url).pathname;
 const patients = buildPatients(7);
