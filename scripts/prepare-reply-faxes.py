@@ -12,7 +12,8 @@ patient = desk["patients"]["G-301"]
 assert desk["store"]["synthetic"] and patient["analysis"]["action"]["type"] == "step"
 current, upcoming = (patient["analysis"][field] for field in ["current", "next"])
 brand = desk["products"][patient["product"]]["brand"]
-issued = date.fromisoformat(desk["store"]["today"]) + timedelta(days=patient["analysis"]["nextFillDay"] - 1)
+# The reply is dated the reply check day, the same rule as replyCheckDay in src/ui/danaHandoff.js.
+issued = date.fromisoformat(desk["store"]["today"]) + timedelta(days=max(0, min(1, patient["analysis"]["nextFillDay"] - 1)))
 fonts = {}
 def font(size, mono=False):
     key = (size, mono)

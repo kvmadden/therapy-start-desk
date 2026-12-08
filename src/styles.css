@@ -316,6 +316,7 @@ html, body { background: #ffffff; }
 .a-sq.now { background: var(--money); }
 .a-sq.soon { background: var(--supply); }
 .a-sq.later { background: var(--quiet); }
+.a-sq.auto { background: transparent; box-shadow: inset 0 0 0 1.5px var(--quiet); }
 .a-sq.track { background: var(--clinical); }
 .a-split { display: grid; grid-template-columns: 400px 1fr; gap: 56px; align-items: start; }
 .a-list { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--hair); padding-right: 16px; }

@@ -3,7 +3,7 @@
     "id": "next",
     "caseId": "G-301",
     "image": "dana-next.png",
-    "sha256": "f9b741b36f28d24d97d44cff4294a35c3a6ac112e26fb5bdfd9b24dc7399b654",
+    "sha256": "f83fc6703a9b603edd3bd694309eb63e024254f9d3cb5f87192192f268637ff6",
     "engine": "Tesseract.js 6.0.1",
     "fields": {
       "patient": "Dana Archer",
@@ -12,13 +12,13 @@
       "note": "Use 0.5 mg weekly."
     },
     "conflict": false,
-    "text": "FICTIONAL RETURN FAX Page 1 of 1\nOak Hollow Clinic\nPrescription request response\nCase: G-301\nPatient: Dana Archer\nPrescriber: Chris Malloy, PA\nDate: Nov 25, 2026\nOrder: Wegovy 0.5 mg weekly\nNote: Use 0.5 mg weekly.\nSignature field\nIsl Chris Malloy, PA\nSynthetic case for desk training\n"
+    "text": "FICTIONAL RETURN FAX Page 1 of 1\nOak Hollow Clinic\nPrescription request response\nCase: G-301\nPatient: Dana Archer\nPrescriber: Chris Malloy, PA\nDate: Dec 16, 2026\nOrder: Wegovy 0.5 mg weekly\nNote: Use 0.5 mg weekly.\nSignature field\nIsl Chris Malloy, PA\nSynthetic case for desk training\n"
   },
   "current": {
     "id": "current",
     "caseId": "G-301",
     "image": "dana-current.png",
-    "sha256": "8e8f097c5ed79c8fff2326314cc90c246105e1a075009dfdefd3671239e019e3",
+    "sha256": "939b9fc7e67199aee79e3a6950c617df9e8c8a744dcb28463a607d5adac825a2",
     "engine": "Tesseract.js 6.0.1",
     "fields": {
       "patient": "Dana Archer",
@@ -27,13 +27,13 @@
       "note": "Continue 0.25 mg weekly."
     },
     "conflict": false,
-    "text": "FICTIONAL RETURN FAX Page 1 of 1\nOak Hollow Clinic\nPrescription request response\nCase: G-301\nPatient: Dana Archer\nPrescriber: Chris Malloy, PA\nDate: Nov 25, 2026\nOrder: Wegovy 0.25 mg weekly\nNote: Continue 0.25 mg weekly.\nSignature field\nIsl Chris Malloy, PA\nSynthetic case for desk training\n"
+    "text": "FICTIONAL RETURN FAX Page 1 of 1\nOak Hollow Clinic\nPrescription request response\nCase: G-301\nPatient: Dana Archer\nPrescriber: Chris Malloy, PA\nDate: Dec 16, 2026\nOrder: Wegovy 0.25 mg weekly\nNote: Continue 0.25 mg weekly.\nSignature field\nIsl Chris Malloy, PA\nSynthetic case for desk training\n"
   },
   "ambiguous": {
     "id": "ambiguous",
     "caseId": "G-301",
     "image": "dana-ambiguous.png",
-    "sha256": "31023d262da4101950a9b3c96e23c71f6e4923272a4b2a34d0327cfe34549f73",
+    "sha256": "bda2a29a2b783a0b0b9a08e90cfdafa02c581b327eddf6dbcdd62cdc57cce449",
     "engine": "Tesseract.js 6.0.1",
     "fields": {
       "patient": "Dana Archer",
@@ -42,6 +42,6 @@
       "note": "Continue 0.25 mg weekly."
     },
     "conflict": true,
-    "text": "FICTIONAL RETURN FAX Page 1 of 1\nOak Hollow Clinic\nPrescription request response\nCase: G-301\nPatient: Dana Archer\nPrescriber: Chris Malloy, PA\nDate: Nov 25, 2026\nOrder: Wegovy 0.5 mg weekly\nNote: Continue 0.25 mg weekly.\nSignature field\nIsl Chris Malloy, PA\nSynthetic case for desk training\n"
+    "text": "FICTIONAL RETURN FAX Page 1 of 1\nOak Hollow Clinic\nPrescription request response\nCase: G-301\nPatient: Dana Archer\nPrescriber: Chris Malloy, PA\nDate: Dec 16, 2026\nOrder: Wegovy 0.5 mg weekly\nNote: Continue 0.25 mg weekly.\nSignature field\nIsl Chris Malloy, PA\nSynthetic case for desk training\n"
   }
 }

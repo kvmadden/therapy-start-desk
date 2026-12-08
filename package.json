@@ -3,7 +3,7 @@
   "private": true,
   "license": "UNLICENSED",
   "version": "0.1.0",
-  "description": "A pharmacist's desk for the first 12 weeks of GLP-1 therapy, on synthetic patients: dose step due, days covered, side effects, blockers and one next action each.",
+  "description": "A start desk for the first 12 weeks of GLP-1 therapy, on synthetic patients: dose step due, days covered, side effects, blockers and one next action each.",
   "type": "module",
   "scripts": {
     "dev": "vite",

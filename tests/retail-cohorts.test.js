@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import data from '../src/data/desk.json';
-import { retailView, worklistPatients } from '../src/ui/deskState.js';
+import { autoSent, retailView, worklistPatients } from '../src/ui/deskState.js';
 import { addReplyCheck, DANA_ID, newEntry, readHandoff, SHIFT_STAFF } from '../src/ui/danaHandoff.js';
 import { faxEvidence } from '../src/ui/faxEvidence.js';
 import { electronicEvidence, historicOrderId } from '../src/ui/electronicRequest.js';
@@ -13,10 +13,12 @@ describe('retail access cohorts', () => {
     const all = retailView(patients, 'all', 'all');
     expect(all.visible).toEqual(patients);
     expect(all.barriers).toEqual({ prescription: 9, cost: 3, authorization: 2, stock: 2 });
-    expect(all.deadlines).toEqual({ now: 15, soon: 10, later: 1, track: 6 });
+    expect(all.deadlines).toEqual({ now: 8, soon: 10, later: 1, auto: 7, track: 6 });
+    // Cannot wait counts only starts that need a person, so it matches the work list headline.
+    expect(all.deadlines.now).toBe(patients.filter(p => p.analysis.priority === 'now' && !autoSent(p.analysis)).length);
     const urgentCost = retailView(patients, 'now', 'cost');
-    expect(urgentCost.barriers).toEqual({ prescription: 8, cost: 1, authorization: 2, stock: 0 });
-    expect(urgentCost.deadlines).toEqual({ now: 1, soon: 2, later: 0, track: 0 });
+    expect(urgentCost.barriers).toEqual({ prescription: 3, cost: 1, authorization: 0, stock: 0 });
+    expect(urgentCost.deadlines).toEqual({ now: 1, soon: 2, later: 0, auto: 0, track: 0 });
     expect(urgentCost.visible.map(p => p.id)).toEqual(['G-324']);
     expect(retailView(patients, 'now', 'stock').visible).toEqual([]);
     expect(retailView(patients, 'soon', 'stock').visible.map(p => p.id)).toEqual(['G-315', 'G-326']);
@@ -44,7 +46,7 @@ describe('Dana’s next shift on the operating work list', () => {
     expect(row.analysis.action.title).toContain('Dec 16');
     expect(row.followupStatus).toBe(channel === 'Fax' ? 'fax sent' : 'request logged');
     expect(view.cohortTotal).toBe(9);
-    expect(retailView(rows, 'all', 'all').deadlines).toEqual({ now: 14, soon: 11, later: 1, track: 6 });
+    expect(retailView(rows, 'all', 'all').deadlines).toEqual({ now: 8, soon: 11, later: 1, auto: 6, track: 6 });
     expect(rows.slice(0, 2)).toEqual(patients.slice(0, 2));
     expect(dana.analysis.priority).toBe('now');
   });
