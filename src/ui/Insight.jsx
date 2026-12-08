@@ -6,19 +6,19 @@ import { dateLabel } from './format.js';
 import { breakPoints, BREAK_LANES, DANA_REQUEST, timelineTiming } from './deskState.js';
 
 // Chart 1: why people stop, annotated in place.
-const DAY18_CHECKS = ['Next-strength Rx', 'Approval', 'Savings card', 'Stock', 'One side-effect question'];
+const DAY18_CHECKS = ['Next-strength Rx', 'Approval', 'Savings card', 'Stock', 'Side-effect question to the patient'];
 
 function Day18Line() {
   const at = (d) => `${(d / 28) * 100}%`;
   return (
     <figure className="a-fig a-d18">
       <figcaption className="a-figtitle">The first 28 days of a new GLP-1 start</figcaption>
-      <div className="a-d18line" role="img" aria-label="Day 0, first dose. Day 18, start desk check. Day 28, step up to the next dose. Day 18 to Day 28 leaves 10 days to fix a gap.">
+      <div className="a-d18line" role="img" aria-label="Day 0, first dose. Day 18, automatic check. Day 28, step up to the next dose. Day 18 to Day 28 leaves 10 days to fix a gap.">
         <div className="a-d18brace" style={{ left: at(18), right: 0 }}><span>10 days to fix a gap</span></div>
         <div className="a-d18track" />
         {[
           { d: 0, k: 'start', t: 'First dose' },
-          { d: 18, k: 'check', t: 'Start desk check' },
+          { d: 18, k: 'check', t: 'Automatic check' },
           { d: 28, k: 'end', t: 'Step up to the next dose' },
         ].map((m) => (
           <div key={m.d} className={`a-d18mark ${m.k}`} style={{ left: at(m.d) }}>
@@ -28,7 +28,7 @@ function Day18Line() {
           </div>
         ))}
       </div>
-      <p className="a-d18lab">What the pharmacist checks on Day 18</p>
+      <p className="a-d18lab">Checked automatically on Day 18</p>
       <ul className="a-d18chips">
         {DAY18_CHECKS.map((c, i) => <li key={c} className={i === DAY18_CHECKS.length - 1 ? 'ask' : ''}>{c}</li>)}
       </ul>
@@ -306,10 +306,9 @@ export default function Insight({ data, go }) {
         <div className="a-leadtext">
           <p className="a-kicker">The Day 18 check</p>
           <h1>Check every new GLP-1 start at <em>Day 18</em>, ten days before the dose steps up.</h1>
-          <p className="a-stand a-keep">A pharmacy check that keeps the next strength ready. The prescriber still makes every dose call.</p>
-          <p className="a-stand">On Day 18 the pharmacist runs five quick checks. That leaves 10 days to fix a gap before the Day 28 step-up.</p>
-          <p className="a-stand">Titration is where starts slip. In one obesity clinic with no-cost drug, only 23% of semaglutide patients reached 2.4 mg and 28% of tirzepatide patients reached 15 mg (<a href="https://pubmed.ncbi.nlm.nih.gov/40762026/">Samuels 2025</a>).</p>
-          <p className="a-stand">In Dana’s fictional case, the next strength has no prescription on file. Her pharmacist faxes the prescriber for a dose decision, then checks the reply and the next fill.</p>
+          <p className="a-stand a-keep">The system runs the routine checks on its own. The pharmacist handles only the gaps, and the prescriber still makes every dose call.</p>
+          <p className="a-stand">Dose step-ups are where starts slip. In one obesity clinic where the drug was free, only 23% of semaglutide patients reached 2.4 mg and 28% of tirzepatide patients reached 15 mg (<a href="https://pubmed.ncbi.nlm.nih.gov/40762026/" target="_blank" rel="noreferrer">Samuels 2025</a>).</p>
+          <p className="a-stand">In Dana’s fictional case, the system flags a missing prescription for her next strength. Her pharmacist faxes the prescriber.</p>
           <a className="a-btn" href={DANA_REQUEST}>Open Dana’s refill request</a>
         </div>
         <Day18Line />

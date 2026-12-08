@@ -825,7 +825,7 @@ section.ladder li.quiet .ltrack i { background: var(--quiet); }
 .a-d18chips { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
 .a-d18chips li { font-size: 15px; padding: 8px 16px; border-radius: 999px; background: var(--money-soft); color: var(--money); font-weight: 500; }
 .a-d18chips li.ask { background: var(--surface); border: 1px solid var(--money); }
-.a-insight .a-chapter > .a-fig { margin: 32px 0; max-width: 720px; }
+.a-insight .a-chapter > .a-fig:not(.wide) { margin: 32px 0; max-width: 720px; }
 @media (max-width: 760px) {
   .a-d18line { height: 140px; margin: 32px 0 8px; }
   .a-d18lab { margin-bottom: 8px; }
