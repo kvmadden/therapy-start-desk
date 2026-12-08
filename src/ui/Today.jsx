@@ -300,7 +300,7 @@ function DanaEncounter({ p, data, desk }) {
   }
   const fax = <div className="a-faxwrap">
     <FaxSheet fax={originalFax} sent="auto" />
-    <span className="a-stamp">SENT AUTOMATICALLY</span>
+    <span className="a-stamp a-stamp-under">SENT AUTOMATICALLY</span>
   </div>;
   const original = electronic ? <section className="a-fax a-electronic-order">
     <div className="a-faxtop"><span>Electronic request, sent automatically</span><span>NewRxRequest</span></div>
