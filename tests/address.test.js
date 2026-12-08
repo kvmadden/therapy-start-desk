@@ -7,7 +7,7 @@ const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url
 
 describe('the desk address', () => {
   it('permanently redirects the old glp1 host, path included, to the kvmadden.com address', () => {
-    const rule = (vercel.redirects || []).find((r) => (r.has || []).some((h) => h.type === 'host' && h.value === 'glp1.kvmadden.com'));
+    const rule = (vercel.redirects || []).find((r) => r.source === '/:path*' && (r.has || []).some((h) => h.type === 'host' && h.value === 'glp1.kvmadden.com'));
     expect(rule).toBeTruthy();
     expect(rule.source).toBe('/:path*');
     expect(rule.destination).toBe('https://kvmadden.com/therapy-start/desk/:path*');
