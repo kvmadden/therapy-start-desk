@@ -24,5 +24,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "vite"
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "glp1.kvmadden.com"
+        }
+      ],
+      "destination": "https://kvmadden.com/therapy-start/desk/:path*",
+      "permanent": true
+    }
+  ]
 }
