@@ -76,6 +76,7 @@ export default function Pilot() {
         </div>
         <p className="sub s1half">Measure the flag rate and minutes per flagged gap, by role.</p>
         <p className="sub s1half">Assign by store or queue, not by patient, so staff habits do not leak across groups. Size the test before launch.</p>
+        <p className="sub">Whether to scale after the test, from matched-store lift through payer margin to three-year payback, is worked out in <a href="https://kvmadden.com/scale/" {...ext}>Pilot-to-Scale Desk</a>.</p>
       </section>
 
       <section aria-labelledby="buyers-title">
