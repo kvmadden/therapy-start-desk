@@ -7,6 +7,9 @@ import { deskStorageKey } from './deskStorage.js';
 export const DANA_ID = 'G-301';
 export const STAFF = 'RPh-07';
 
+// Days count from the demo date. The next shift checks for the reply the next day, or the day before runout if sooner.
+export const replyCheckDay = (patient) => Math.max(0, Math.min(1, patient.analysis.nextFillDay - 1));
+
 export function newEntry(patient, day, enteredAt, channel = 'Fax') {
   return {
     eventId: [patient.id, day, channel === 'Electronic' ? 'prescriber-electronic' : 'prescriber-fax'].join('/'),
@@ -18,7 +21,7 @@ export function newEntry(patient, day, enteredAt, channel = 'Fax') {
     channel,
     recipient: [patient.prescriber.name, patient.prescriber.practice].join(', '),
     question: patient.analysis.action.ask,
-    checkDay: Math.max(0, patient.analysis.nextFillDay - 1),
+    checkDay: replyCheckDay(patient),
     runoutDay: patient.analysis.nextFillDay,
   };
 }

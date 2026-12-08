@@ -26,7 +26,7 @@ function ladder(startDay, strengths, delays = []) {
 
 const CASES = [
   // Step due, no prescription for the next strength: the week 4 cliff.
-  { tag: 'step-no-rx', product: 'wegovy', uses: ['weight'], coverage: 'commercial', target: 2.4, fills: ladder(-26, [0.25]), rx: [{ strength: 0.25, fillsLeft: 0 }], pa: { strengths: [0.25, 0.5, 1, 1.7, 2.4], through: 200 } },
+  { tag: 'step-no-rx', product: 'wegovy', uses: ['weight'], coverage: 'commercial', target: 2.4, fills: ladder(-18, [0.25]), rx: [{ strength: 0.25, fillsLeft: 0 }], pa: { strengths: [0.25, 0.5, 1, 1.7, 2.4], through: 200 } },
   { tag: 'step-no-rx', product: 'zepbound', uses: ['weight', 'osa'], coverage: 'employer', target: 10, fills: ladder(-54, [2.5, 5]), rx: [{ strength: 5, fillsLeft: 0 }], reports: [{ day: -20, effects: [{ key: 'nausea', level: 'mild' }] }] },
   { tag: 'step-no-rx', product: 'mounjaro', uses: ['t2d'], coverage: 'medicare', target: 7.5, fills: ladder(-53, [2.5, 5]), rx: [{ strength: 5, fillsLeft: 1 }], meds: ['metformin'] },
   { tag: 'step-no-rx-later', product: 'ozempic', uses: ['t2d'], coverage: 'medicare', target: 1, fills: ladder(-21, [0.25]), rx: [{ strength: 0.25, fillsLeft: 0 }], meds: ['metformin'] },

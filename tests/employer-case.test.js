@@ -108,8 +108,11 @@ describe('rendered employer and test explanations', () => {
     for (const s of ['How the proposal is priced', '$6,829', '25,000', 'two fills on different dates', 'private-industry average', '29,234 distinct', 'no contract-specific bonus estimate']) expect(plans, s).toContain(s);
     expect(plans).not.toContain('0.177');
   });
-  it('keeps timing, missingness and contract gates next to the effect bar', () => {
-    for (const s of ['Week-24 outcome', '1,380 eligible', '1,104 enrolled', '3,312 paid months', 'including refusals', 'every missing result is counted against follow-up', 'at least six percentage points', 'Five planning assumptions, not results', '120 hours', '92 stores', 'Month 16', '$30 a month', '80% confidence', 'cannot rule out zero benefit', '50.0%', '80.1%', '78.4%', '$150 per eligible', '10% higher labor', 'month 16', 'month 17', 'month 23', 'clinically validated']) expect(pilot, s).toContain(s);
+  it('matches the reviewed business case: records pull first, the chain as first buyer, no employer test', () => {
+    for (const s of ['Records pull, no patient contact', 'on-time step-up fills', 'Short store test', 'comparison stores', 'minutes per flagged gap', 'The pharmacy chain', 'Medicare plans, diabetes GLP-1s only', 'Ozempic and Mounjaro', 'not count Wegovy or Zepbound', 'A PBM service fee', 'Not claimed:', 'medical savings']) expect(pilot, s).toContain(s);
+    expect(pilot.indexOf('The pharmacy chain')).toBeLessThan(pilot.indexOf('Medicare plans'));
+    expect(pilot.indexOf('Medicare plans')).toBeLessThan(pilot.indexOf('A PBM service fee'));
+    for (const s of ['$226,574', '92 stores', '$30 a month', 'employer’s statement', 'Fund the test separately', 'not a Medicare Star Ratings measure', 'Week-24 outcome']) expect(pilot, s).not.toContain(s);
   });
   it('does not retain the retired economics, power claim or savings pitch', () => {
     for (const s of ['$25.39', 'about $23', '7.9', '17.1-point lift', '80.1% chance to Scale', '4 points or more', 'waste alone covers', 'stop paying for doses', 'week 12 rate']) expect(plans + pilot, s).not.toContain(s);
@@ -122,8 +125,5 @@ describe('the estimate against the fee, said plainly', () => {
     expect(TARGET).toBe(30);
     expect(feeLine()).toBe('At $30 a month the value must exceed the fee. The current estimate is $28.45, so the pilot tests whether it clears.');
     expect(text(Plans)).toContain(feeLine());
-  });
-  it('labels the month 16 read with the claims lag', () => {
-    expect(text(Pilot)).toContain('so the read leaves little room for the claims lag and moves later if claims are not in');
   });
 });

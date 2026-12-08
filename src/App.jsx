@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Today from './ui/Today.jsx';
 import Insight from './ui/Insight.jsx';
-import Plans from './ui/Plans.jsx';
-import EmployerStatement from './ui/EmployerStatement.jsx';
 import Pilot from './ui/Pilot.jsx';
 import Showcase, { showcaseRequested } from './ui/Showcase.jsx';
 import { setToday } from './ui/format.js';
@@ -17,10 +15,11 @@ const START_HASH = window.location.hash;
 
 const readRoute = () => {
   const [t, q] = window.location.hash.replace(/^#\/?/, '').split('?');
-  const tab = t === 'today' ? 'desk' : TABS.some((x) => x.key === t) ? t : 'why';
+  // The old employer page now lives in the pilot's buyer section.
+  const tab = t === 'today' ? 'desk' : t === 'plans' ? 'pilot' : TABS.some((x) => x.key === t) ? t : 'why';
   const params = new URLSearchParams(q);
   const showcase = showcaseRequested('', window.location.hash) || (showcaseRequested(window.location.search) && window.location.hash === START_HASH);
-  return { tab: showcase ? 'desk' : tab, patient: params.get('p'), report: tab === 'plans' && params.get('section') === 'report', showcase };
+  return { tab: showcase ? 'desk' : tab, patient: params.get('p'), showcase };
 };
 
 function Masthead({ tab, note }) {
@@ -39,7 +38,7 @@ function Masthead({ tab, note }) {
 
 export default function App() {
   const handoff = useDanaHandoff(data);
-  const [{ tab, patient, report, showcase }, setRoute] = useState(readRoute());
+  const [{ tab, patient, showcase }, setRoute] = useState(readRoute());
   useEffect(() => {
     const on = () => { setRoute(readRoute()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
@@ -47,8 +46,8 @@ export default function App() {
   }, []);
   useEffect(() => {
     const brand = document.querySelector('meta[property="og:title"]').content;
-    document.title = `${brand} · ${report ? 'Employer service statement' : TABS.find((section) => section.key === tab).label}`;
-  }, [tab, report]);
+    document.title = `${brand} · ${TABS.find((section) => section.key === tab).label}`;
+  }, [tab]);
 
   const go = (t, p) => { window.location.hash = `/${t}${p ? `?p=${p}` : ''}`; };
   if (showcase) return (
@@ -65,7 +64,6 @@ export default function App() {
       <main key={tab}>
         {tab === 'why' && <Insight data={data} go={go} />}
         {tab === 'desk' && <Today key={patient || 'list'} data={data} initial={patient} handoff={handoff} />}
-        {tab === 'plans' && <div className="a-carry">{report ? <EmployerStatement /> : <Plans />}</div>}
         {tab === 'pilot' && <div className="a-carry"><Pilot /></div>}
       </main>
       {!stage && <footer className="a-foot">

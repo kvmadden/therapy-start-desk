@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { analyze, coverage, todayList, mustToday, deskPriority, FAX_LEAD_DAYS } from '../src/engine/desk.js';
+import { analyze, coverage, todayList, mustToday, deskPriority, STEP_CHECK_LEAD_DAYS } from '../src/engine/desk.js';
 import { buildPatients } from '../src/engine/patients.js';
 
 const base = (o) => ({ id: 'T-1', name: 'Test Patient', age: 50, product: 'wegovy', uses: ['weight'], coverage: 'commercial', target: 2.4, startDay: -26, fills: [{ day: -26, strength: 0.25, ds: 28 }], rx: [{ strength: 0.5, fillsLeft: 1 }], pa: null, card: null, stock: {}, meds: [], reports: [], ...o });
@@ -108,9 +108,10 @@ describe('rules', () => {
     const cv = analyze(base({ coverage: 'medicare', uses: ['weight', 'cv'] }), 0);
     expect(cv.blockers.map((b) => b.key)).not.toContain('bridge');
   });
-  it('a step fax leaves the prescriber time to answer', () => {
-    const a = analyze(base({ startDay: -20, fills: [{ day: -20, strength: 0.25, ds: 28 }], rx: [] }), 0);
-    expect(a.action.by).toBe(a.stepDueDay - FAX_LEAD_DAYS);
+  it('a missing next-strength prescription is asked for at the Day 18 check, 10 days before the step', () => {
+    const a = analyze(base({ startDay: -16, fills: [{ day: -16, strength: 0.25, ds: 28 }], rx: [] }), 0);
+    expect(a.action.by).toBe(2);
+    expect(a.action.by).toBe(a.stepDueDay - STEP_CHECK_LEAD_DAYS);
   });
 });
 
@@ -175,7 +176,7 @@ describe('work list deadlines', () => {
     const list = todayList(buildPatients(7).map(p => analyze(p, 0)), 0);
     const week = list.filter(a => deskPriority(a, 0, 2) === 'soon');
     const later = list.filter(a => deskPriority(a, 0, 2) === 'later');
-    expect(week.map(a => a.action.by)).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4]);
+    expect(week.map(a => a.action.by)).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 3, 3]);
     expect(later).toHaveLength(1);
     expect(later[0]).toMatchObject({ id: 'G-306', action: { kind: 'fax', by: 18 } });
     expect(list.indexOf(week.at(-1))).toBeLessThan(list.indexOf(later[0]));

@@ -207,6 +207,5 @@ export function detailOf(p, data, done) {
 export const TABS = [
   { key: 'why', label: 'Insight' },
   { key: 'desk', label: 'Work list' },
-  { key: 'plans', label: 'For employers' },
   { key: 'pilot', label: 'Pilot' },
 ];

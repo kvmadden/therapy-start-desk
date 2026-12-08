@@ -25,7 +25,7 @@ describe('showcase screen', () => {
     const entry = showcaseEntry(data);
     expect(page).toContain('Next-shift check');
     expect(page).toContain('Prescriber fax logged.');
-    expect(page).toMatch(/checks for a reply by Nov 25, before the estimated Nov 26 runout/);
+    expect(page).toMatch(/checks for a reply by Nov 25, before the estimated Dec 4 runout/);
     for (const check of ['Reply and order', 'Dispensing', 'Pickup']) expect(page).toContain(check);
     for (const cut of ['Plan approval', 'Question sent', 'Demo entry', 'Side effects', 'Before the next fill', 'week 4 of 12']) expect(page).not.toContain(cut);
     expect(html).not.toContain('class="ladder"');
