@@ -60,7 +60,7 @@ export default function Pilot() {
           <h2>Count on-time step-up fills, gap days, and whether each stall had a cause the check could catch</h2>
         </div>
         <p className="sub">One drug first, 12 months of new starts, with commercial, Medicare and cash patients kept apart. Each step-up gets one code:</p>
-        <ul className="plist">{CODES.map((l) => <li key={l}>{l}</li>)}</ul>
+        <ul className="plist s1codes">{CODES.map((l) => <li key={l}>{l}</li>)}</ul>
         <details>
           <summary>When the replay stops</summary>
           <p className="sub">Stop if any of these holds:</p>
@@ -74,12 +74,13 @@ export default function Pilot() {
           <p className="a-label">Step 2 · Short store test, only if step 1 passes</p>
           <h2>Follow new starts from the first fill to the second, against comparison stores</h2>
         </div>
-        <p className="sub">Measure the flag rate and minutes per flagged gap, by role. Assign by store or queue, not by patient, so staff habits do not leak across groups. Size the test before launch.</p>
+        <p className="sub s1half">Measure the flag rate and minutes per flagged gap, by role.</p>
+        <p className="sub s1half">Assign by store or queue, not by patient, so staff habits do not leak across groups. Size the test before launch.</p>
       </section>
 
       <section aria-labelledby="buyers-title">
         <h2 id="buyers-title">Three possible buyers, strongest first</h2>
-        <div className="pcards">
+        <div className="pcards three">
           {BUYERS.map((b, i) => (
             <article key={b.title} className="mcard">
               <h3>{i + 1}. {b.title}</h3>
@@ -92,7 +93,7 @@ export default function Pilot() {
 
       <section className="checked" aria-label="Questions an owner will ask">
         <h2>What an owner will ask</h2>
-        <dl className="a-chart-notes">{OWNER.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <dl className="a-chart-notes a-owner">{OWNER.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
         <p className="a-note"><strong>Not claimed:</strong> medical savings. A 3-year study found no medical offset (Prime Therapeutics, 2026). Nothing here has been tested in a store. The desk runs on fictional patients.</p>
       </section>
     </div>

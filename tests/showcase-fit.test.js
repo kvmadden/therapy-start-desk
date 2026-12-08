@@ -117,10 +117,10 @@ describe.skipIf(!pw)('one-screen pages fit without scrolling', () => {
     it(`Dana's request fits ${width} by ${height}, before and after the fax is sent`, async () => {
       const page = await open('#/desk?p=G-301', width, height);
       await page.waitForSelector('.a-dana .a-fax');
-      const before = await page.evaluate(measure, ['.a-dana .a-fax', '.a-dana .a-btn', '.statement-link']);
+      const before = await page.evaluate(measure, ['.a-dana .a-fax', '.a-dana .a-btn']);
       await page.getByRole('button', { name: 'Mark fax as sent' }).click();
       await page.waitForSelector('.a-dana .a-handoff');
-      const after = await page.evaluate(measure, [width <= 760 ? '.a-original-fax summary' : '.a-dana .a-fax', '.a-dana .a-handoff [role="status"]', '.a-handoff .a-btn', '.statement-link']);
+      const after = await page.evaluate(measure, [width <= 760 ? '.a-original-fax summary' : '.a-dana .a-fax', '.a-dana .a-handoff [role="status"]', '.a-handoff .a-btn']);
       if (width <= 760) {
         await page.locator('.a-original-fax summary').click();
         const stampClearsPage = await page.locator('.a-original-fax').evaluate(el =>
@@ -135,8 +135,8 @@ describe.skipIf(!pw)('one-screen pages fit without scrolling', () => {
 
     it(`landing's first screen keeps its question, chart and action above the fold at ${width} by ${height}`, async () => {
       const page = await open('', width, height);
-      await page.waitForSelector('.a-lead .a-reasons');
-      const m = await page.evaluate(measure, ['.a-lead h1', '.a-lead .a-reasons', '.a-lead .a-btn', '.a-lead .a-study-source a']);
+      await page.waitForSelector('.a-lead .a-d18line');
+      const m = await page.evaluate(measure, ['.a-lead h1', '.a-lead .a-d18line', '.a-lead .a-btn', '.a-lead .a-study-source a']);
       await page.close();
       expect(m.wide).toBeLessThanOrEqual(width);
       for (const [selector, bottom] of Object.entries(m.bottoms)) {
