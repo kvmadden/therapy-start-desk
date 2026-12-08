@@ -6,6 +6,40 @@ import { dateLabel } from './format.js';
 import { breakPoints, BREAK_LANES, DANA_REQUEST, timelineTiming } from './deskState.js';
 
 // Chart 1: why people stop, annotated in place.
+const DAY18_CHECKS = ['Next-strength Rx', 'Approval', 'Savings card', 'Stock', 'One side-effect question'];
+
+function Day18Line() {
+  const at = (d) => `${(d / 28) * 100}%`;
+  return (
+    <figure className="a-fig a-d18">
+      <figcaption className="a-figtitle">The first 28 days of a new GLP-1 start</figcaption>
+      <div className="a-d18line" role="img" aria-label="Day 0, first dose. Day 18, start desk check. Day 28, step up to the next dose. Day 18 to Day 28 leaves 10 days to fix a gap.">
+        <div className="a-d18brace" style={{ left: at(18), right: 0 }}><span>10 days to fix a gap</span></div>
+        <div className="a-d18track" />
+        {[
+          { d: 0, k: 'start', t: 'First dose' },
+          { d: 18, k: 'check', t: 'Start desk check' },
+          { d: 28, k: 'end', t: 'Step up to the next dose' },
+        ].map((m) => (
+          <div key={m.d} className={`a-d18mark ${m.k}`} style={{ left: at(m.d) }}>
+            <span className="a-d18dot" />
+            <b>Day {m.d}</b>
+            <small>{m.t}</small>
+          </div>
+        ))}
+      </div>
+      <p className="a-d18lab">What the pharmacist checks on Day 18</p>
+      <ul className="a-d18chips">
+        {DAY18_CHECKS.map((c, i) => <li key={c} className={i === DAY18_CHECKS.length - 1 ? 'ask' : ''}>{c}</li>)}
+      </ul>
+      <div className="a-study-source">
+        <p>Doses step up every 4 weeks on the label. Wegovy injection restarts at a lower dose after 2 missed doses in a row. The prescriber decides every step.</p>
+        <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" target="_blank" rel="noreferrer">DailyMed, Wegovy label</a>
+      </div>
+    </figure>
+  );
+}
+
 function ReasonsChart() {
   const narrow = useNarrow();
   const W = narrow ? 358 : 640;
@@ -270,13 +304,15 @@ export default function Insight({ data, go }) {
     <div className="a-insight">
       <section className="a-lead">
         <div className="a-leadtext">
-          <p className="a-kicker">The first 12 weeks</p>
-          <h1>Could pharmacist follow-up <em>prevent a missed GLP-1 refill?</em></h1>
-          <p className="a-stand">A self-insured employer that covers GLP-1s for weight already pays for starts that stop before a maintenance dose. It could pay pharmacies for three months of follow-up before a savings card ends, an approval lapses or a prescription runs out.</p>
+          <p className="a-kicker">The Day 18 check</p>
+          <h1>Check every new GLP-1 start at <em>Day 18</em>, ten days before the dose steps up.</h1>
+          <p className="a-stand a-keep">A pharmacy check that keeps the next strength ready. The prescriber still makes every dose call.</p>
+          <p className="a-stand">On Day 18 the pharmacist runs five quick checks. That leaves 10 days to fix a gap before the Day 28 step-up.</p>
+          <p className="a-stand">Titration is where starts slip. In one obesity clinic with no-cost drug, only 23% of semaglutide patients reached 2.4 mg and 28% of tirzepatide patients reached 15 mg (<a href="https://pubmed.ncbi.nlm.nih.gov/40762026/">Samuels 2025</a>).</p>
           <p className="a-stand">In Dana’s fictional case, the next strength has no prescription on file. Her pharmacist faxes the prescriber for a dose decision, then checks the reply and the next fill.</p>
           <a className="a-btn" href={DANA_REQUEST}>Open Dana’s refill request</a>
         </div>
-        <ReasonsChart />
+        <Day18Line />
       </section>
       <section className="a-chapter">
         <p className="a-num">2</p>
@@ -288,6 +324,7 @@ export default function Insight({ data, go }) {
         <p className="a-num">3</p>
         <h2>Which barriers can the pharmacy <em>spot early?</em></h2>
         <p className="a-stand narrow">The pharmacy can check its prescription file, rejected claims and shelf stock. Understanding side effects or an unaffordable copay takes a conversation with the patient.</p>
+        <ReasonsChart />
         <WhoSees />
       </section>
       <section className="a-chapter a-close">
