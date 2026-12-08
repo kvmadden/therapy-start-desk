@@ -170,6 +170,8 @@ html, body { background: #ffffff; }
 .app {
   --ink: #141414; --ink2: #3b3b3b; --mute: #6b6b6b; --rule: #d9d9d6; --hair: #ececea; --tint: #f3f3f1;
   --money: #8f1d3a; --money-soft: #f3e3e7; --supply: #b8741a; --paper: #3d5a80; --clinical: #4f7a66; --quiet: #b9b9b4;
+  /* One accent: the handoff screens use the same burgundy as the rest of the desk. */
+  --pine: var(--money);
   --supply-text: color-mix(in srgb, var(--supply) 75%, var(--ink));
   --serif: 'Newsreader', Georgia, serif; --sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
   font-family: var(--sans); color: var(--ink); background: #fff; min-height: 100vh; display: flex; flex-direction: column; font-size: 16px; line-height: 1.5;
@@ -178,7 +180,7 @@ html, body { background: #ffffff; }
 .app a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .app a:hover { text-decoration-color: var(--ink); }
 .app h1, .app h2, .app h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
-.app em { font-style: italic; color: var(--money); }
+.app em { font-style: normal; color: var(--money); }
 
 /* masthead */
 .a-mast { border-bottom: 1px solid var(--ink); position: sticky; top: 0; background: rgba(255,255,255,0.96); z-index: 20; }
@@ -396,7 +398,7 @@ html, body { background: #ffffff; }
 .app .a-carry h1 { font-family: var(--serif); font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -0.02em; }
 .app .a-carry h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; }
 .app .a-carry h3 { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px; }
-.app .hl { box-shadow: none; font-style: italic; color: var(--money); }
+.app .hl { box-shadow: none; font-style: normal; color: var(--money); }
 .app .lede { font-family: var(--sans); font-size: 19px; line-height: 1.5; color: var(--ink2); }
 .app .sub { color: var(--mute); font-size: 14px; }
 .app .mono { font-family: var(--sans); font-variant-numeric: tabular-nums; }
@@ -756,8 +758,8 @@ section.ladder li.quiet .ltrack i { background: var(--quiet); }
 .a-dose-id .mini .f { fill: var(--pine); }
 .a-dose-id .mini .t { stroke: var(--pine); }
 .a-dana .a-next, .a-handoff, .a-retail-handoff { border-top-color: var(--pine); }
-.a-dana .a-btn, .a-handoff .a-btn, .a-retail-handoff .a-btn { background: var(--pine); color: var(--surface); }
-.a-dana .a-btn:hover, .a-handoff .a-btn:hover, .a-retail-handoff .a-btn:hover { background: var(--ink); }
+.a-dana .a-btn, .a-handoff .a-btn, .a-retail-handoff .a-btn { background: var(--ink); color: var(--surface); }
+.a-dana .a-btn:hover, .a-handoff .a-btn:hover, .a-retail-handoff .a-btn:hover { background: var(--money); }
 .a-shift-owner { margin: 12px 0 0; font: 600 14px/1.4 var(--sans); color: var(--pine); }
 .a-shift-owner span { font: 500 13px var(--mono); margin-left: 4px; }
 .a-shift-action { border-left: 4px solid var(--pine); padding: 4px 0 8px 16px; margin: 16px 0; }
