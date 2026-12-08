@@ -9,6 +9,8 @@ export const WINDOW_WEEKS = 12;
 // Planning rule, not a measured number: a prescriber answers a fax within 2 business days,
 // so a request has to leave 3 calendar days before the supply runs out.
 export const FAX_LEAD_DAYS = 3;
+// The Day 18 check: a missing next-strength prescription is asked for 10 days before the step is due.
+export const STEP_CHECK_LEAD_DAYS = 10;
 // Pharmacist practice: check in a few days after each new strength, when stomach effects tend to show.
 export const CHECKIN_AFTER_STEP_DAYS = 3;
 
@@ -197,7 +199,7 @@ function chooseAction(c) {
     const supply = daysLeft > 0 ? `runs out in ${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}` : 'has run out';
     return {
       kind: 'fax', type: 'step', title: `Request the ${next}\u00a0mg prescription`,
-      by: Math.max(today, stepDueDay - FAX_LEAD_DAYS), cite: prod.cite.schedule,
+      by: Math.max(today, stepDueDay - STEP_CHECK_LEAD_DAYS), cite: prod.cite.schedule,
       why: `The pharmacy has no prescription on file for ${next}\u00a0mg. The prescriber decides whether to increase the dose or keep it at ${current}\u00a0mg.`,
       ask: `Based on the last fill, we estimate the ${prod.brand} ${current}\u00a0mg supply ${supply}. The scheduled step in week ${weekOf(p.startDay, stepDueDay)} is ${next}\u00a0mg weekly. ${request}`,
     };

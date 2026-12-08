@@ -13,9 +13,9 @@ describe('retail access cohorts', () => {
     const all = retailView(patients, 'all', 'all');
     expect(all.visible).toEqual(patients);
     expect(all.barriers).toEqual({ prescription: 9, cost: 3, authorization: 2, stock: 2 });
-    expect(all.deadlines).toEqual({ now: 14, soon: 11, later: 1, track: 6 });
+    expect(all.deadlines).toEqual({ now: 15, soon: 10, later: 1, track: 6 });
     const urgentCost = retailView(patients, 'now', 'cost');
-    expect(urgentCost.barriers).toEqual({ prescription: 7, cost: 1, authorization: 2, stock: 0 });
+    expect(urgentCost.barriers).toEqual({ prescription: 8, cost: 1, authorization: 2, stock: 0 });
     expect(urgentCost.deadlines).toEqual({ now: 1, soon: 2, later: 0, track: 0 });
     expect(urgentCost.visible.map(p => p.id)).toEqual(['G-324']);
     expect(retailView(patients, 'now', 'stock').visible).toEqual([]);
@@ -44,7 +44,7 @@ describe('Dana’s next shift on the operating work list', () => {
     expect(row.analysis.action.title).toContain('Nov 25');
     expect(row.followupStatus).toBe(channel === 'Fax' ? 'fax sent' : 'request logged');
     expect(view.cohortTotal).toBe(9);
-    expect(retailView(rows, 'all', 'all').deadlines).toEqual({ now: 13, soon: 12, later: 1, track: 6 });
+    expect(retailView(rows, 'all', 'all').deadlines).toEqual({ now: 14, soon: 11, later: 1, track: 6 });
     expect(rows.slice(0, 2)).toEqual(patients.slice(0, 2));
     expect(dana.analysis.priority).toBe('now');
   });
@@ -71,7 +71,7 @@ describe('Dana’s next shift on the operating work list', () => {
     const issues = retailView(rows, 'all', 'prescription');
     expect(issues.barriers.prescription).toBe(8);
     expect(issues.visible.map(p => p.id)).not.toContain(DANA_ID);
-    const row = retailView(rows, 'soon', 'all').visible.find(p => p.id === DANA_ID);
+    const row = retailView(rows, 'all', 'all').visible.find(p => p.id === DANA_ID);
     expect(row.followupStatus).toBe('order received');
     expect(row.analysis.action.by).toBe(entry.runoutDay);
     expect(row.analysis.action.title).toContain('dispensing');

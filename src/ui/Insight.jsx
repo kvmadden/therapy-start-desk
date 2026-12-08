@@ -328,10 +328,10 @@ export default function Insight({ data, go }) {
       </section>
       <section className="a-chapter a-close">
         <h2>Would earlier follow-up help patients stay on treatment?</h2>
-        <p className="a-stand narrow">The <a href="#/pilot">proposed pilot</a> would compare stores using the desk with usual-care stores. In each group, it would measure the share of all eligible starts whose fill records show a maintenance dose at week 24 with no supply gap over 30 days.</p>
+        <p className="a-stand narrow">The <a href="#/pilot">proposed pilot</a> starts with records the pharmacy already keeps: on-time step-up fills, gap days, and whether each stall had a cause the Day 18 check could catch. A short store test comes only if it does.</p>
         <div className="a-ctas">
           <button className="a-btn" onClick={() => go('desk')}>Open today's work list</button>
-          <button className="a-link" onClick={() => go('plans')}>What an employer would pay for →</button>
+          <button className="a-link" onClick={() => go('pilot')}>Who would pay, and how to prove it →</button>
         </div>
       </section>
     </div>

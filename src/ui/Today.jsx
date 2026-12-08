@@ -1,13 +1,12 @@
 // Today's work list: every patient in their first 12 weeks, and one patient's next action.
 import RetailAction from './RetailAction.jsx';
 import { outreachOptions } from './outreach.js';
-import { StatementLink } from './EmployerStatement.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import ReplyCheck from './ReplyCheck.jsx';
 import ElectronicRequest, { ClinicCall } from './ElectronicRequest.jsx';
 import FaxSource from './FaxSource.jsx';
 import { faxEvidence } from './faxEvidence.js';
-import { activeReplyCheck, clinicCallOptions, replyOutcome, SHIFT_STAFF, STAFF } from './danaHandoff.js';
+import { activeReplyCheck, clinicCallOptions, replyCheckDay, replyOutcome, SHIFT_STAFF, STAFF } from './danaHandoff.js';
 import { Ladder, MiniLadder, Cite, useNarrow } from './bits.jsx';
 import { dateLabel, COVERAGE, USE, PRIORITY } from './format.js';
 import { BARRIERS, DANA_ID, useDesk, detailOf, headline, isPhone } from './deskState.js';
@@ -234,7 +233,7 @@ function Detail({ p, data, desk }) {
         </div> : <button className="a-btn" onClick={mark}>{d.verb}</button>)}
         <span className="a-note"><Cite c={d.cite} /></span>
       </div>}
-      {isDana && <div>{!recorded && <a className="statement-link" href={'#/desk?p=' + p.id + '&via=electronic'}>Open electronic request</a>} <StatementLink /></div>}
+      {isDana && !recorded && <div><a className="statement-link" href={'#/desk?p=' + p.id + '&via=electronic'}>Open electronic request</a></div>}
       {retailReceipt ? <details className="a-method">
         <summary>Chart at the time of outreach</summary>
         {d.fax && <FaxSheet fax={d.fax} />}
@@ -321,7 +320,7 @@ function DanaEncounter({ p, data, desk }) {
           <div className="a-block a-next">
             <header><h3>Send the dose request</h3><span>{dateLabel(0)}</span></header>
             <p className="a-shift-owner">Desk pharmacist <span>{STAFF}</span></p>
-            <p className="a-next-lead">Ask {p.prescriber.name} for a signed order. The next shift checks for a reply by <strong>{dateLabel(Math.max(0, a.nextFillDay - 1))}</strong>.</p>
+            <p className="a-next-lead">Ask {p.prescriber.name} for a signed order. The next shift checks for a reply by <strong>{dateLabel(replyCheckDay(p))}</strong>.</p>
             <div className="a-next-act">
               {electronic ? <ElectronicRequest p={p} handoff={desk.handoff} /> : <button className="a-btn" onClick={mark}>{d.verb}</button>}
               <button className="a-text-btn" type="button" onClick={() => setElectronicDraft(!electronic)}>
@@ -340,7 +339,6 @@ function DanaEncounter({ p, data, desk }) {
           <ClinicalDetail p={p} d={d} />
         </details>
         <nav className="a-next-links" aria-label="More about this case">
-          <StatementLink />
           <a href="#/desk">Open the full work list</a>
         </nav>
       </section>
