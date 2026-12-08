@@ -55,8 +55,8 @@ export default function ElectronicRequest({ p, handoff, inboundOnly = false, onF
   if (!entry && inboundOnly) return null;
   if (!entry) return (
     <div className="a-electronic-start">
-      <p>Request a new prescription through the practice’s e-prescribing inbox. This demo simulates a practice that accepts NewRxRequest.</p>
-      <button className="a-btn" type="button" onClick={() => handoff.recordElectronic()}>Record electronic request</button>
+      <p>Where the practice accepts NewRxRequest, the system sends the request through the e-prescribing inbox instead of a fax. This demo simulates that practice.</p>
+      <button className="a-btn" type="button" onClick={() => handoff.recordElectronic()}>Record the prescriber’s reply</button>
     </div>
   );
   if (entry.channel !== 'Electronic' && !inboundOnly) return null;

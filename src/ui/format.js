@@ -1,6 +1,6 @@
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-let base = new Date(Date.UTC(2026, 10, 24));
+let base = new Date(Date.UTC(2026, 11, 15));
 export function setToday(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   base = new Date(Date.UTC(y, m - 1, d));

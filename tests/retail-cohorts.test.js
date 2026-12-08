@@ -33,7 +33,7 @@ describe('retail access cohorts', () => {
 
 describe('Dana’s next shift on the operating work list', () => {
   const dana = data.patients[DANA_ID];
-  const at = '2026-11-24T12:00:00.000Z';
+  const at = '2026-12-15T12:00:00.000Z';
 
   it.each(['Fax', 'Electronic'])('moves a logged %s request to the reply date and keeps the prescription barrier', channel => {
     const entry = newEntry(dana, data.store.today, at, channel);
@@ -41,7 +41,7 @@ describe('Dana’s next shift on the operating work list', () => {
     const view = retailView(rows, 'soon', 'prescription');
     const row = view.visible.find(p => p.id === DANA_ID);
     expect(row.analysis.action.by).toBe(entry.checkDay);
-    expect(row.analysis.action.title).toContain('Nov 25');
+    expect(row.analysis.action.title).toContain('Dec 16');
     expect(row.followupStatus).toBe(channel === 'Fax' ? 'fax sent' : 'request logged');
     expect(view.cohortTotal).toBe(9);
     expect(retailView(rows, 'all', 'all').deadlines).toEqual({ now: 14, soon: 11, later: 1, track: 6 });
@@ -95,14 +95,14 @@ describe('verified retail barriers on the operating work list', () => {
     const original = data.patients[id];
     const first = { ...original, analysis: { ...original.analysis, blockers: [...original.analysis.blockers, {key: 'bridge'}] } };
     const example = { ...data, patients: { ...data.patients, [id]: first } };
-    const originalReceipt = advanceOutreach(first, null, type === 'stock' ? 'ordered' : 'faxed', '2026-11-24T12:00:00.000Z');
+    const originalReceipt = advanceOutreach(first, null, type === 'stock' ? 'ordered' : 'faxed', '2026-12-15T12:00:00.000Z');
     const confirmation = outreachOptions(first, originalReceipt).find(option => option.source);
     const pending = { [id]: originalReceipt };
-    const resolved = { [id]: advanceOutreach(first, originalReceipt, confirmation, '2026-11-25T12:00:00.000Z') };
+    const resolved = { [id]: advanceOutreach(first, originalReceipt, confirmation, '2026-12-16T12:00:00.000Z') };
     const issue = type === 'stock' ? 'stock' : 'authorization';
     const pendingRows = worklistPatients(example, null, pending);
     expect(retailView(pendingRows, 'all', issue).visible.map(p => p.id)).toContain(id);
-    const entry = newEntry(example.patients[DANA_ID], example.store.today, '2026-11-24T12:00:00.000Z');
+    const entry = newEntry(example.patients[DANA_ID], example.store.today, '2026-12-15T12:00:00.000Z');
     const resolvedRows = worklistPatients(example, entry, resolved);
     expect(retailView(resolvedRows, 'all', issue).visible.map(p => p.id)).not.toContain(id);
     expect(retailView(resolvedRows, 'all', 'cost').visible.map(p => p.id)).toContain(id);
@@ -112,8 +112,8 @@ describe('verified retail barriers on the operating work list', () => {
 });
 
 describe('dated next-shift retail actions', () => {
-  const at = '2026-11-24T12:00:00.000Z';
-  const after = '2026-11-25T12:00:00.000Z';
+  const at = '2026-12-15T12:00:00.000Z';
+  const after = '2026-12-16T12:00:00.000Z';
   function checkRows(p, receipt) {
     const restored = restoreOutreach({ [p.id]: receipt }, data);
     const rows = worklistPatients(data, null, restored);

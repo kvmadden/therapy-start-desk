@@ -13,10 +13,10 @@ describe('the next-break timeline', () => {
     const data = { order: patients.map(p => p.id), patients: Object.fromEntries(patients.map(p => [p.id, p])) };
     const html = renderToStaticMarkup(React.createElement(Insight, { data }));
     const item = id => html.match(new RegExp(`<a href="#/desk\\?p=${id}"[^>]*>(.*?)</a>`, 's'))[1].replace(/<[^>]+>/g, ' ');
-    expect(item('G-323')).toContain('Next fill Nov 29. Fax prescriber today (Nov 24).');
-    expect(item('G-306')).toContain('Next fill Dec 15. Fax prescriber by Dec 12.');
-    expect(item('G-318')).toContain('Refill due Nov 26. Call patient by Nov 25.');
-    expect(item('G-308')).toContain('Hold today (Nov 24).');
+    expect(item('G-323')).toContain('Next fill Dec 20. Fax prescriber today (Dec 15).');
+    expect(item('G-306')).toContain('Next fill Jan 5. Fax prescriber by Jan 2.');
+    expect(item('G-318')).toContain('Refill due Dec 17. Call patient by Dec 16.');
+    expect(item('G-308')).toContain('Hold today (Dec 15).');
     expect(item('G-308')).not.toContain('Next fill');
   });
   it('dates the first tick, so no later tick can be read as today', () => {
@@ -25,8 +25,8 @@ describe('the next-break timeline', () => {
     const html = renderToStaticMarkup(React.createElement(Insight, { data }));
     const strip = html.match(/<svg[^>]*class="a-strip".*?<\/svg>/s)[0];
     const ticks = [...strip.matchAll(/class="a-tick"[^>]*>([^<]*)</g)].map(m => m[1]);
-    expect(ticks.slice(0, 2)).toEqual(['Today, Nov 24', 'Dec 1']);
-    expect(html).toContain('Today <span>(Nov 24)</span>');
+    expect(ticks.slice(0, 2)).toEqual(['Today, Dec 15', 'Dec 22']);
+    expect(html).toContain('Today <span>(Dec 15)</span>');
   });
   it('uses the day supply runs out, and today for an urgent clinical call or an existing gap', () => {
     expect(breakOf(state('refill', 2))).toEqual({ key: 'gap', day: 2 });

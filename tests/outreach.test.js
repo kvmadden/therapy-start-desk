@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import data from '../src/data/desk.json';
 import { advanceOutreach, outreachOptions, makeOutreach, restoreOutreach, outreachKey } from '../src/ui/outreach.js';
 
-const at = '2026-11-24T12:45:00.000Z';
+const at = '2026-12-15T12:45:00.000Z';
 const stock = data.patients['G-315'];
 const cost = data.patients['G-324'];
 const pa = data.patients['G-313'];
-const later = '2026-11-25T15:00:00.000Z';
+const later = '2026-12-16T15:00:00.000Z';
 
 describe('fictional work-list outreach', () => {
   it('offers the matching source-specific choices only where the primary action calls for them', () => {
@@ -91,7 +91,7 @@ describe('fictional work-list outreach', () => {
     expect(restoreOutreach({ [p.id]: checked }, data)[p.id]).toEqual(checked);
     expect(outreachOptions(p, checked).map(item => item.id)).toContain(pending);
     expect(advanceOutreach(p, checked, pending, later)).toBe(checked);
-    expect(advanceOutreach(p, checked, pending, '2026-11-25T16:00:00.000Z').history).toHaveLength(3);
+    expect(advanceOutreach(p, checked, pending, '2026-12-16T16:00:00.000Z').history).toHaveLength(3);
   });
 
   it('keeps pending outreach open with a different inventory source, altered product or outdated plan approval', () => {

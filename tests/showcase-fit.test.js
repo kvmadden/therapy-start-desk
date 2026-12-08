@@ -93,10 +93,10 @@ describe.skipIf(!pw)('one-screen pages fit without scrolling', () => {
     }
     try {
       expect(await page.locator('h1').first().evaluate(el => getComputedStyle(el).cursor)).toBe('default');
-      expect(await page.getByRole('button', { name: 'Mark fax as sent' }).evaluate(el => getComputedStyle(el).cursor)).toBe('pointer');
+      expect(await page.getByRole('button', { name: 'Record the prescriber’s reply' }).evaluate(el => getComputedStyle(el).cursor)).toBe('pointer');
       const initial = await paper();
       expect(initial.gap).toBeLessThanOrEqual(32);
-      await page.getByRole('button', { name: 'Mark fax as sent' }).click();
+      await page.getByRole('button', { name: 'Record the prescriber’s reply' }).click();
       const sent = await paper();
       const recordGap = await page.locator('.a-dana').evaluate(el =>
         el.querySelector('.a-more').getBoundingClientRect().top -
@@ -118,7 +118,7 @@ describe.skipIf(!pw)('one-screen pages fit without scrolling', () => {
       const page = await open('#/desk?p=G-301', width, height);
       await page.waitForSelector('.a-dana .a-fax');
       const before = await page.evaluate(measure, ['.a-dana .a-fax', '.a-dana .a-btn']);
-      await page.getByRole('button', { name: 'Mark fax as sent' }).click();
+      await page.getByRole('button', { name: 'Record the prescriber’s reply' }).click();
       await page.waitForSelector('.a-dana .a-handoff');
       const after = await page.evaluate(measure, [width <= 760 ? '.a-original-fax summary' : '.a-dana .a-fax', '.a-dana .a-handoff [role="status"]', '.a-handoff .a-btn']);
       if (width <= 760) {
@@ -184,7 +184,7 @@ describe.skipIf(!pw)('one-screen pages fit without scrolling', () => {
           expect(await page.locator('html').getAttribute('data-build-sha')).toBe(process.env.RETURNED_FAX_BUILD_SHA);
         }
         await page.getByRole('link', { name: 'Open Dana’s refill request' }).click();
-        await button('Mark fax as sent').click();
+        await button('Record the prescriber’s reply').click();
         await button('Check reply file').click();
         await page.getByLabel('Fictional reply file').selectOption('ambiguous');
         await button('Save reply check').click();

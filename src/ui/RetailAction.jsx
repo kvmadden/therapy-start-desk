@@ -7,6 +7,7 @@ export default function RetailAction({ p, options, receipt, saved, record }) {
   const [editing, setEditing] = useState(false);
   const [confirmed, setConfirmed] = useState('');
   const fill = dateLabel(p.analysis.nextFillDay);
+  const auto = p.analysis.action.type === 'pa';
   const choices = receipt ? outreachOptions(p, receipt) : options;
   const selected = choices.find(item => item.id === choice);
   const canSave = selected && (!selected.source || selected.source.id === confirmed);
@@ -19,7 +20,7 @@ export default function RetailAction({ p, options, receipt, saved, record }) {
       setConfirmed('');
       setEditing(false);
     }}>
-      <label htmlFor="retail-outcome">{receipt ? 'Next-shift check' : 'Outreach outcome'}</label>
+      <label htmlFor="retail-outcome">{receipt ? 'Next-shift check' : auto ? 'What came back' : 'Outreach outcome'}</label>
       <select id="retail-outcome" required value={choice} onChange={e => { setChoice(e.target.value); setConfirmed(''); }}>
         <option value="">Choose an outcome</option>
         {choices.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
@@ -36,12 +37,12 @@ export default function RetailAction({ p, options, receipt, saved, record }) {
   );
   return (
     <section className="a-block a-retail-handoff" aria-label="Outreach and handoff">
-      <header><h3>{receipt ? 'Next shift' : 'Record the outreach'}</h3><span>Estimated next fill · {fill}</span></header>
+      <header><h3>{receipt ? 'Next shift' : auto ? 'Record the plan’s answer' : 'Record the outreach'}</h3><span>Estimated next fill · {fill}</span></header>
       {receipt ? <>
         <p role="status"><strong>{receipt.owner}.</strong> {receipt.next}</p>
         {receipt.source && <p className="a-source-line">{sourceDescription(receipt.source)}</p>}
         <p className="a-note">
-          Case date {dateLabel(receipt.history.at(-1).caseDay)} · Pharmacist {receipt.staff}
+          Case date {dateLabel(receipt.history.at(-1).caseDay)} · Recorded by {receipt.staff}
           {saved ? ' · Saved in this tab' : ' · Storage unavailable. This entry lasts until you leave the work list.'}
         </p>
         {!receipt.resolved && <details className="a-method" open={editing} onToggle={event => setEditing(event.currentTarget.open)}>

@@ -6,14 +6,14 @@ import ReplyCheck from './ReplyCheck.jsx';
 import ElectronicRequest, { ClinicCall } from './ElectronicRequest.jsx';
 import FaxSource from './FaxSource.jsx';
 import { faxEvidence } from './faxEvidence.js';
-import { activeReplyCheck, clinicCallOptions, replyCheckDay, replyOutcome, DANA_STAFF, SHIFT_STAFF } from './danaHandoff.js';
+import { activeReplyCheck, clinicCallOptions, replyCheckDay, replyOutcome, SHIFT_STAFF } from './danaHandoff.js';
 import { Ladder, MiniLadder, Cite, useNarrow } from './bits.jsx';
 import { dateLabel, COVERAGE, USE, PRIORITY } from './format.js';
-import { BARRIERS, DANA_ID, useDesk, detailOf, headline, isPhone } from './deskState.js';
+import { BARRIERS, DANA_ID, useDesk, detailOf, headline, isPhone, autoSent, autoTitle } from './deskState.js';
 
-// The line the next shift reads first: when to check for the prescriber's reply.
+// The line the next shift reads first: the request went out on its own, and when a person steps in.
 export function HandoffStatus({ entry }) {
-  return <p role="status"><strong>Prescriber fax logged.</strong> The next-shift pharmacist checks for a reply by <strong>{dateLabel(entry.checkDay)}</strong>, before the estimated {dateLabel(entry.runoutDay)} runout.</p>;
+  return <p role="status"><strong>Request sent automatically.</strong> A technician steps in only if no reply arrives by <strong>{dateLabel(entry.checkDay)}</strong>, before the estimated {dateLabel(entry.runoutDay)} runout.</p>;
 }
 
 // What the next shift still has to verify after the fax.
@@ -32,8 +32,8 @@ export function handoffChecks(p) {
 function HandoffRecord({ entry, localTime, encounterDate }) {
   return (
     <dl className="a-chart-notes">
-      <div><dt>Encounter</dt><dd>{encounterDate} · {entry.role} {entry.staffId} (fictional)</dd></div>
-      <div><dt>Demo entry</dt><dd><time dateTime={entry.enteredAt}>{localTime}</time> local time. The {entry.role.toLowerCase()} logged the {entry.channel === 'Fax' ? 'outgoing fax' : 'electronic request'}.</dd></div>
+      <div><dt>Sent</dt><dd>{encounterDate} · {entry.role}, {entry.staffId} (fictional)</dd></div>
+      <div><dt>Demo entry</dt><dd><time dateTime={entry.enteredAt}>{localTime}</time> local time. The reply check was opened on the {entry.channel === 'Fax' ? 'automatic fax' : 'automatic electronic request'}.</dd></div>
       <div><dt>{entry.channel === 'Fax' ? 'Fax to' : 'Request to'}</dt><dd>{entry.recipient}</dd></div>
       <div><dt>Question sent</dt><dd>{entry.question}</dd></div>
       <div><dt>Patient contact</dt><dd>No counseling or patient response recorded for this outreach.</dd></div>
@@ -79,7 +79,7 @@ function RequestHandoff({ p, handoff, heading }) {
       <header><h3 ref={heading} tabIndex={-1} id="fax-handoff">{outgoingFax ? 'Fax handoff' : 'Electronic handoff'}</h3><span>{entry.caseId} · {dateLabel(entry.checkDay)}</span></header>
       {outcome
         ? <p role="status" className="a-shift-state">{outcome.complete ? 'Reply check complete' : 'Open follow-up'} · {outcome.label}</p>
-        : <p role="status" className="a-shift-state">{outgoingFax ? 'Prescriber fax logged.' : 'Electronic request logged.'} Estimated runout {dateLabel(entry.runoutDay)}.</p>}
+        : <p role="status" className="a-shift-state">{outgoingFax ? 'Fax sent automatically.' : 'Electronic request sent automatically.'} Estimated runout {dateLabel(entry.runoutDay)}.</p>}
       <div className="a-shift-action">
         <p className="a-shift-owner">Next-shift pharmacist <span>{SHIFT_STAFF}</span></p>
         <p ref={decision} tabIndex={-1} className="a-shift-lead">{outcome?.next || (showElectronic
@@ -120,11 +120,11 @@ function RequestHandoff({ p, handoff, heading }) {
   );
 }
 
-// The fax page the pharmacist sends the prescriber.
+// The fax page the pharmacy sends the prescriber.
 export function FaxSheet({ fax, gone = false, sent = false }) {
   return (
     <div className={gone ? 'a-fax gone' : 'a-fax'}>
-      <div className="a-faxtop"><span>{sent ? 'Original fax' : 'FAX'}</span><span>Page 1 of 1</span></div>
+      <div className="a-faxtop"><span>{sent === 'auto' ? 'Fax, sent automatically' : sent ? 'Original fax' : 'FAX'}</span><span>Page 1 of 1</span></div>
       <dl>
         <dt>To</dt><dd>{fax.to}</dd>
         <dt>From</dt><dd>{fax.from}</dd>
@@ -204,16 +204,17 @@ function Detail({ p, data, desk }) {
       <>
         <button ref={back} className="a-back" onClick={desk.close}>← Back to work list</button>
         <p className="a-who"><span className="a-case-label">Synthetic patient</span><strong>{p.name}</strong>, age {p.age}. {p.uses.map((u) => USE[u]).join(', ')}. {COVERAGE[p.coverage]}. {p.prescriber.name}, {p.prescriber.practice}</p>
-        <p className={`a-kicker ${d.k.tone}`}>{recorded || retailReceipt ? 'Next-shift pharmacist' : d.k.label}{!recorded && !retailReceipt && d.when ? `, ${d.when.toLowerCase()}` : ''}</p>
-        <h2 className="a-dtitle" id="patient-action">{outcome?.title || (recorded ? 'Check the prescriber’s reply for Dana' : retailReceipt?.label || a.action.title)}</h2>
+        <p className={`a-kicker ${d.k.tone}`}>{recorded ? 'Next-shift pharmacist' : retailReceipt ? retailReceipt.owner : d.auto ? `Sent automatically, ${dateLabel(0)}` : d.k.label}{!recorded && !retailReceipt && !d.auto && d.when ? `, ${d.when.toLowerCase()}` : ''}</p>
+        <h2 className="a-dtitle" id="patient-action">{outcome?.title || (recorded ? 'Check the prescriber’s reply for Dana' : retailReceipt?.label || d.title)}</h2>
         {!retailReceipt && <p className="a-stand">{recorded ? `Estimated runout ${dateLabel(recorded.runoutDay)} from the last dated fill.` : a.action.why}</p>}
+        {d.auto && !recorded && !retailReceipt && <p className="a-stand" role="status"><strong>Sent automatically on {dateLabel(0)}.</strong> {d.autoNote}</p>}
       </>
       {recorded && <RequestHandoff p={p} handoff={desk.handoff} heading={receiptHeading} />}
       {retail && <RetailAction key={p.id} p={p} options={retailOptions} receipt={contact} saved={desk.saved} record={desk.recordOutreach} />}
       {d.fax && !recorded && !retailReceipt && (
         <div className="a-faxwrap">
-          <FaxSheet fax={d.fax} gone={d.isDone} />
-          {d.isDone && <span className="a-stamp">MARKED SENT</span>}
+          <FaxSheet fax={d.fax} gone={d.isDone && !d.auto} sent={d.auto && 'auto'} />
+          {d.isDone && !d.auto && <span className="a-stamp">MARKED SENT</span>}
         </div>
       )}
       {!recorded && !retailReceipt && d.lines.length > 0 && (
@@ -225,18 +226,18 @@ function Detail({ p, data, desk }) {
       {d.quiet && <p className="a-note">{d.quiet}</p>}
       {!retailReceipt && <div className="a-act">
         {!recorded && !retail && a.action.kind !== 'none' && (d.isDone ? <div role="status">
-          <span className="a-done">✓ {d.fax ? 'Fax sent' : 'Done'} at {d.doneAt}</span>
+          <span className="a-done">✓ {d.auto ? 'Reply recorded' : d.fax ? 'Fax sent' : 'Done'} at {d.doneAt}</span>
           {contact && <p className="a-note">Fictional pharmacist {contact.staff} · {desk.saved ? 'Saved in this tab' : 'Storage unavailable. This entry lasts until you leave the work list.'}</p>}
           {d.fax && <p className="a-note">{['step', 'renew'].includes(a.action.type)
-            ? 'Check the prescriber’s reply, then the dispensing record to see whether the next prescription was filled.'
+            ? 'Check the dispensing record to see whether the next prescription was filled.'
             : 'Check for the prescriber’s reply.'}</p>}
         </div> : <button className="a-btn" onClick={mark}>{d.verb}</button>)}
         <span className="a-note"><Cite c={d.cite} /></span>
       </div>}
-      {isDana && !recorded && <div><a className="statement-link" href={'#/desk?p=' + p.id + '&via=electronic'}>Open electronic request</a></div>}
+      {isDana && !recorded && <div><a className="statement-link" href={'#/desk?p=' + p.id + '&via=electronic'}>Show the electronic request</a></div>}
       {retailReceipt ? <details className="a-method">
         <summary>Chart at the time of outreach</summary>
-        {d.fax && <FaxSheet fax={d.fax} />}
+        {d.fax && <FaxSheet fax={d.fax} sent={d.auto && 'auto'} />}
         <ClinicalDetail p={p} d={d} />
       </details> : recorded ? <details className="a-method"><summary>Chart at the time of the {recorded.channel === 'Fax' ? 'fax' : 'request'}</summary><ClinicalDetail p={p} d={d} /></details> : <ClinicalDetail p={p} d={d} />}
     </Frame>
@@ -298,11 +299,11 @@ function DanaEncounter({ p, data, desk }) {
     requestAnimationFrame(() => heading.current?.focus());
   }
   const fax = <div className="a-faxwrap">
-    <FaxSheet fax={originalFax} sent={Boolean(recorded)} />
-    {recorded && <span className="a-stamp">MARKED SENT</span>}
+    <FaxSheet fax={originalFax} sent="auto" />
+    <span className="a-stamp">SENT AUTOMATICALLY</span>
   </div>;
   const original = electronic ? <section className="a-fax a-electronic-order">
-    <div className="a-faxtop"><span>Electronic request</span><span>NewRxRequest</span></div>
+    <div className="a-faxtop"><span>Electronic request, sent automatically</span><span>NewRxRequest</span></div>
     <dl><dt>To</dt><dd>{d.fax.to}</dd><dt>For</dt><dd>{p.name} · {p.id}</dd><dt>Drug</dt><dd>{d.prod.brand} · {a.current} mg on last fill</dd></dl>
     <p className="a-ask">{originalFax.ask}</p>
     <p className="a-refs">Fictional request for the prescriber’s decision.</p>
@@ -311,23 +312,20 @@ function DanaEncounter({ p, data, desk }) {
     <article className="a-stage a-dana" aria-labelledby="patient-action">
       <section className="a-stage-col">
         <p className="a-case-label a-dose-id"><MiniLadder steps={d.prod.steps} current={a.current} next={a.next} target={p.target} /> Fictional patient · {p.id} · Week {a.week}</p>
-        <h1 className="a-dtitle" id="patient-action">{outcome?.title || (recorded ? 'Check the prescriber’s reply for Dana' : 'Ask Dana’s prescriber which dose to fill')}</h1>
+        <h1 className="a-dtitle" id="patient-action">{outcome?.title || (recorded ? 'Check the prescriber’s reply for Dana' : 'Dana’s dose request went out on its own')}</h1>
         <p className="a-stand">{recorded ? <>At the {dateLabel(0)} {electronic ? 'request' : 'fax'}, the desk estimated runout on <strong>{dateLabel(a.nextFillDay)}</strong> from the last dated fill.</> : <>Dana’s last fill suggests <strong>{a.nextFillDay} days of {d.prod.brand} left.</strong> The next strength needs a prescription.</>}</p>
         {recorded && phone ? <details className="a-method a-original-fax"><summary>Original {electronic ? 'request' : 'fax'} · {dateLabel(0)}</summary>{original}</details> : original}
       </section>
       <section className="a-stage-col a-stage-next" aria-label="Next step">
         {recorded ? <RequestHandoff p={p} handoff={desk.handoff} heading={heading} /> : (
           <div className="a-block a-next">
-            <header><h3>Send the dose request</h3><span>{dateLabel(0)}</span></header>
-            <p className="a-shift-owner">Desk technician <span>{DANA_STAFF}</span></p>
-            <p className="a-next-lead">Ask {p.prescriber.name} for a signed order. The next shift checks for a reply by <strong>{dateLabel(replyCheckDay(p))}</strong>.</p>
+            <header><h3>Request sent automatically</h3><span>{dateLabel(0)}</span></header>
+            <p className="a-shift-owner">Sent automatically <span>{dateLabel(0)}, no staff step</span></p>
+            <p className="a-next-lead"><span className="a-wide-only">The system asked {p.prescriber.name} for a signed order on {dateLabel(0)}. </span>A technician steps in only if no reply arrives by <strong>{dateLabel(replyCheckDay(p))}</strong><span className="a-wide-only">, or if the reply needs a choice</span>.</p>
             <div className="a-next-act">
               {electronic ? <ElectronicRequest p={p} handoff={desk.handoff} /> : <button className="a-btn" onClick={mark}>{d.verb}</button>}
-              <button className="a-text-btn" type="button" onClick={() => setElectronicDraft(!electronic)}>
-                {electronic ? 'Use fax' : 'Use electronic request'}
-              </button>
             </div>
-            <p className="a-case-label a-next-then">The next shift then checks</p>
+            <p className="a-case-label a-next-then">When a reply arrives, staff check</p>
             <dl className="a-chart-notes a-next-checks">
               {handoffChecks(p).filter((c) => c.key !== 'plan').map((c) => <div key={c.key}><dt>{c.label}</dt><dd>{c.text}</dd></div>)}
             </dl>
@@ -340,6 +338,9 @@ function DanaEncounter({ p, data, desk }) {
         </details>
         <nav className="a-next-links" aria-label="More about this case">
           <a href="#/desk">Open the full work list</a>
+          {!recorded && <button className="a-text-btn" type="button" onClick={() => setElectronicDraft(!electronic)}>
+            {electronic ? 'See the fax' : 'See the e-request'}
+          </button>}
         </nav>
       </section>
     </article>
@@ -351,7 +352,9 @@ export default function Today({ data, initial, handoff }) {
   const desk = useDesk(data, focused ? null : initial, handoff);
   const total = desk.all.length;
   const narrow = useNarrow();
-  const priorityNote = 'Handle safety holds first, then work by deadline on issues that could interrupt the next fill.';
+  const priorityNote = 'Safety holds come first, then deadlines that could interrupt the next fill.';
+  const onTrack = desk.all.filter((x) => x.analysis.action.kind === 'none').length;
+  const sentAuto = desk.all.filter((x) => autoSent(x.analysis)).length;
   const lastRow = useRef(null);
   const detailAnchor = useRef(null);
   const openPatient = (button, id) => {
@@ -375,7 +378,7 @@ export default function Today({ data, initial, handoff }) {
       <header className="a-deskhead">
         <div>
           <h1>{headline(desk.left)}</h1>
-          <p className="a-stand">A pharmacist’s work list for {total} synthetic patients in their first 12 weeks on a GLP-1.{!narrow && ' ' + priorityNote}</p>
+          <p className="a-stand">Only the starts that need a person get a task here: {total - sentAuto - onTrack} of {total} synthetic patients in their first 12 weeks on a GLP-1. The rest ran on their own. {sentAuto} requests went out automatically and {onTrack} starts needed nothing.{!narrow && ' ' + priorityNote}</p>
           <details className="a-method">
             <summary>Where do these numbers come from?</summary>
             {narrow && <p>{priorityNote}</p>}
@@ -409,10 +412,11 @@ export default function Today({ data, initial, handoff }) {
                   const prod = data.products[x.product];
                   const deadline = a.action.by <= 0 ? 'today' : dateLabel(a.action.by);
                   const contact = desk.records[x.id];
-                  const loggedAction = a.action.kind === 'fax' ? 'fax sent' : 'done';
+                  const auto = autoSent(a) && !contact && !x.followupStatus;
+                  const loggedAction = autoSent(a) ? 'reply recorded' : a.action.kind === 'fax' ? 'fax sent' : 'done';
                   const retailDone = contact?.resolved;
                   const rowDone = x.id !== DANA_ID && (contact?.next ? retailDone : desk.done[x.id]);
-                  let rowStatus = x.followupStatus || (desk.done[x.id] ? loggedAction : deadline);
+                  let rowStatus = x.followupStatus || (desk.done[x.id] ? loggedAction : auto ? 'sent automatically' : deadline);
                   if (contact?.next) rowStatus = retailDone ? 'barrier cleared' : contact.complete ? 'follow-up due' : 'still open';
                   return (
                     <li key={x.id}>
@@ -422,7 +426,7 @@ export default function Today({ data, initial, handoff }) {
                           {a.action.by != null && <span className={`a-due ${a.priority}`}>{rowStatus}</span>}
                         </span>
                         <span className="a-rowmeta"><MiniLadder steps={prod.steps} current={a.current} next={a.next} target={x.target} />{x.followupStatus && 'Last fill · '}{prod.brand} {a.current}&nbsp;mg, week {a.week}</span>
-                        <span className="a-rowact">{x.followupStatus && `${SHIFT_STAFF} · `}{contact?.next || a.action.title}</span>
+                        <span className="a-rowact">{x.followupStatus && `${SHIFT_STAFF} · `}{contact?.next || (x.followupStatus ? a.action.title : autoTitle(a))}</span>
                       </button>
                     </li>
                   );

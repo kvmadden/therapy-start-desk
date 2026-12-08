@@ -172,7 +172,7 @@ describe('work list deadlines', () => {
     expect(deskPriority(entry('undated', 'none', null), 10, 2)).toBe('track');
   });
 
-  it('keeps the Dec 12 fax visible after the Nov 25 calls in the Nov 24 demo', () => {
+  it('keeps the Jan 2 fax visible after the Dec 16 calls in the Dec 15 demo', () => {
     const list = todayList(buildPatients(7).map(p => analyze(p, 0)), 0);
     const week = list.filter(a => deskPriority(a, 0, 2) === 'soon');
     const later = list.filter(a => deskPriority(a, 0, 2) === 'later');
