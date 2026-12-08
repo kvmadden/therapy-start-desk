@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // True on phone widths, so charts can redraw at a size where their text stays readable.
 export function useNarrow(px = 760) {
@@ -13,6 +13,24 @@ export function useNarrow(px = 760) {
   return n;
 }
 import { dateLabel } from './format.js';
+
+// A chart drawn at its container's own width, so one drawing unit is one pixel and chart text
+// stays on the page's type scale. The fallback draws the first frame and any server render.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+export function useChartWidth(fallback) {
+  const ref = useRef(null);
+  const [width, setWidth] = useState(fallback);
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const read = () => { const w = Math.round(el.getBoundingClientRect().width); if (w > 0) setWidth(w); };
+    read();
+    const sizes = new ResizeObserver(read);
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, []);
+  return [ref, width];
+}
 
 // True when the main pointer is a mouse or trackpad that can hover.
 export function useFinePointer() {
@@ -57,7 +75,7 @@ export function MiniLadder({ steps, current, next, target }) {
 export function Ladder({ p, product, a, held }) {
   const steps = product.steps.filter((s) => p.target == null || s <= Math.max(p.target, a.current));
   const narrow = useNarrow();
-  const W = narrow ? 360 : 760;
+  const [box, W] = useChartWidth(narrow ? 360 : 760);
   const rowH = narrow ? 28 : 32;
   const H = steps.length * rowH;
   const top = 18;
@@ -76,7 +94,7 @@ export function Ladder({ p, product, a, held }) {
   const gapFrom = through + 1;
   const showNext = !held && a.stepDueDay != null && a.next != null && a.stepDueDay <= p.startDay + span;
   return (
-    <figure style={{ margin: 0 }}>
+    <figure ref={box} style={{ margin: 0 }}>
       <svg className="ladder" viewBox={`0 0 ${W} ${H + top + 26}`} role="img" aria-label={`Dose by week. Now ${a.current}\u00a0mg in week ${a.week}.`}>
         {steps.map((s) => (
           <g key={s}>

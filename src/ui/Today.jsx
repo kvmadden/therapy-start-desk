@@ -6,7 +6,7 @@ import ReplyCheck from './ReplyCheck.jsx';
 import ElectronicRequest, { ClinicCall } from './ElectronicRequest.jsx';
 import FaxSource from './FaxSource.jsx';
 import { faxEvidence } from './faxEvidence.js';
-import { activeReplyCheck, clinicCallOptions, replyCheckDay, replyOutcome, SHIFT_STAFF, STAFF } from './danaHandoff.js';
+import { activeReplyCheck, clinicCallOptions, replyCheckDay, replyOutcome, DANA_STAFF, SHIFT_STAFF } from './danaHandoff.js';
 import { Ladder, MiniLadder, Cite, useNarrow } from './bits.jsx';
 import { dateLabel, COVERAGE, USE, PRIORITY } from './format.js';
 import { BARRIERS, DANA_ID, useDesk, detailOf, headline, isPhone } from './deskState.js';
@@ -33,7 +33,7 @@ function HandoffRecord({ entry, localTime, encounterDate }) {
   return (
     <dl className="a-chart-notes">
       <div><dt>Encounter</dt><dd>{encounterDate} · {entry.role} {entry.staffId} (fictional)</dd></div>
-      <div><dt>Demo entry</dt><dd><time dateTime={entry.enteredAt}>{localTime}</time> local time. The pharmacist logged the {entry.channel === 'Fax' ? 'outgoing fax' : 'electronic request'}.</dd></div>
+      <div><dt>Demo entry</dt><dd><time dateTime={entry.enteredAt}>{localTime}</time> local time. The {entry.role.toLowerCase()} logged the {entry.channel === 'Fax' ? 'outgoing fax' : 'electronic request'}.</dd></div>
       <div><dt>{entry.channel === 'Fax' ? 'Fax to' : 'Request to'}</dt><dd>{entry.recipient}</dd></div>
       <div><dt>Question sent</dt><dd>{entry.question}</dd></div>
       <div><dt>Patient contact</dt><dd>No counseling or patient response recorded for this outreach.</dd></div>
@@ -319,7 +319,7 @@ function DanaEncounter({ p, data, desk }) {
         {recorded ? <RequestHandoff p={p} handoff={desk.handoff} heading={heading} /> : (
           <div className="a-block a-next">
             <header><h3>Send the dose request</h3><span>{dateLabel(0)}</span></header>
-            <p className="a-shift-owner">Desk pharmacist <span>{STAFF}</span></p>
+            <p className="a-shift-owner">Desk technician <span>{DANA_STAFF}</span></p>
             <p className="a-next-lead">Ask {p.prescriber.name} for a signed order. The next shift checks for a reply by <strong>{dateLabel(replyCheckDay(p))}</strong>.</p>
             <div className="a-next-act">
               {electronic ? <ElectronicRequest p={p} handoff={desk.handoff} /> : <button className="a-btn" onClick={mark}>{d.verb}</button>}

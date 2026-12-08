@@ -6,6 +6,8 @@ import { deskStorageKey } from './deskStorage.js';
 
 export const DANA_ID = 'G-301';
 export const STAFF = 'RPh-07';
+// A technician sends Dana's routine dose request. A pharmacist checks the signed reply.
+export const DANA_STAFF = 'CPhT-07';
 
 // Days count from the demo date. The next shift checks for the reply the next day, or the day before runout if sooner.
 export const replyCheckDay = (patient) => Math.max(0, Math.min(1, patient.analysis.nextFillDay - 1));
@@ -16,8 +18,8 @@ export function newEntry(patient, day, enteredAt, channel = 'Fax') {
     caseId: patient.id,
     encounterDate: day,
     enteredAt,
-    role: 'Pharmacist',
-    staffId: STAFF,
+    role: 'Technician',
+    staffId: DANA_STAFF,
     channel,
     recipient: [patient.prescriber.name, patient.prescriber.practice].join(', '),
     question: patient.analysis.action.ask,

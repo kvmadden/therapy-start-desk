@@ -39,7 +39,7 @@ export default function Showcase({ data }) {
   return (
     <div className="a-stage a-showcase">
       <section className="a-stage-col" aria-labelledby="showcase-title">
-        <p className="a-kicker blue a-stage-step">Today · Fax the prescriber</p>
+        <p className="a-kicker a-stage-step">Today · Fax the prescriber</p>
         <h1 className="a-dtitle" id="showcase-title">Ask Dana’s prescriber which dose to fill</h1>
         <p className="a-stand">Dana’s last fill suggests <strong>{d.a.nextFillDay} days of {d.prod.brand} left.</strong> No prescription is on file for the next strength.</p>
         <FaxSheet fax={d.fax} />

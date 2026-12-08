@@ -1,7 +1,7 @@
 // The opening story: why people stop, when each break hits, and who sees it first.
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { REASONS, REASONS_SOURCE, SEES, SEES_NOTE, WHO } from './content.js';
-import { useNarrow, useFinePointer } from './bits.jsx';
+import { useChartWidth, useNarrow, useFinePointer } from './bits.jsx';
 import { dateLabel } from './format.js';
 import { breakPoints, BREAK_LANES, DANA_REQUEST, timelineTiming } from './deskState.js';
 
@@ -19,7 +19,7 @@ function Day18Line() {
         {[
           { d: 0, k: 'start', t: 'First dose' },
           { d: 18, k: 'check', t: 'Automatic check' },
-          { d: 28, k: 'end', t: 'Step up to the next dose' },
+          { d: 28, k: 'end', t: 'Step up to the next\u00a0dose' },
         ].map((m) => (
           <div key={m.d} className={`a-d18mark ${m.k}`} style={{ left: at(m.d) }}>
             <span className="a-d18dot" />
@@ -32,26 +32,22 @@ function Day18Line() {
       <ul className="a-d18chips">
         {DAY18_CHECKS.map((c, i) => <li key={c} className={i === DAY18_CHECKS.length - 1 ? 'ask' : ''}>{c}</li>)}
       </ul>
-      <div className="a-study-source">
-        <p>Doses step up every 4 weeks on the label. Wegovy injection restarts at a lower dose after 2 missed doses in a row. The prescriber decides every step.</p>
-        <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" target="_blank" rel="noreferrer">DailyMed, Wegovy label</a>
-      </div>
     </figure>
   );
 }
 
 function ReasonsChart() {
   const narrow = useNarrow();
-  const W = narrow ? 358 : 640;
+  const [box, W] = useChartWidth(narrow ? 358 : 720);
   const L = 0;
   const R = narrow ? 56 : 160;
-  const rowH = narrow ? 44 : 64;
+  const rowH = narrow ? 52 : 64;
   const T = 34;
   const H = T + REASONS.length * rowH + 4;
   const x = (v) => L + (v / 50) * (W - L - R);
   const tone = { money: 'money', supply: 'supply', clinical: 'clinical', quiet: 'quiet' };
   return (
-    <figure className="a-fig">
+    <figure className="a-fig" ref={box}>
       <figcaption className="a-figtitle">One study of 288 patients who stopped treatment within the first year</figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="a-reasons" role="img" aria-label={`Reasons for stopping: ${REASONS.map((r) => `${r.label}: ${r.pct}%`).join(', ')}`}>
         {[0, 10, 20, 30, 40, 50].map((t) => (
@@ -78,10 +74,6 @@ function ReasonsChart() {
           </g>
         )}
       </svg>
-      <div className="a-study-source">
-        <p>{REASONS_SOURCE.text} The study cannot estimate how often starters quit, and it does not list a missing prescription as a reason. The pilot’s claims replay would count those first.</p>
-        <a href={REASONS_SOURCE.url} target="_blank" rel="noreferrer">{REASONS_SOURCE.title}</a>
-      </div>
     </figure>
   );
 }
@@ -189,9 +181,9 @@ function BreakStrip({ data, go }) {
   const unplotted = total - pts.length;
   const horizon = Math.max(14, ...pts.map(({ b }) => Math.ceil(b.day / 7) * 7));
   const weekTicks = Array.from({ length: horizon / 7 + 1 }, (_, week) => week * 7);
-  const W = narrow ? 358 : 1180;
+  const [box, W] = useChartWidth(narrow ? 358 : 1256);
   const laneH = narrow ? 66 : 52;
-  const L = narrow ? 0 : 320;
+  const L = narrow ? 0 : 384;
   const R = narrow ? 24 : 48;
   const T = 30;
   const H = T + BREAK_LANES.length * laneH + 8;
@@ -201,12 +193,12 @@ function BreakStrip({ data, go }) {
   return (
     <figure className="a-fig wide">
       <figcaption className="a-figtitle">{pts.length} of {total} synthetic patients have a follow-up on this timeline</figcaption>
-      <div className="a-plot" onMouseLeave={() => setHover(null)}>
+      <div className="a-plot" ref={box} onMouseLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${H}`} className="a-strip" role={fine ? 'group' : 'img'} aria-label={`Next fill at risk or urgent follow-up over the next ${horizon} days`}>
           {weekTicks.map((d) => (
             <g key={d}>
               <line x1={x(d)} x2={x(d)} y1={T - 6} y2={H} className="a-grid" />
-              <text x={x(d)} y={T - 14} className="a-tick" textAnchor={d === horizon ? 'end' : d === 0 ? 'start' : 'middle'}>{d === 0 ? `Today, ${dateLabel(0)}` : dateLabel(d)}</text>
+              <text x={x(d)} y={T - 14} className="a-tick" textAnchor={d === horizon ? 'end' : d === 0 ? 'start' : 'middle'}>{d === 0 ? (narrow ? 'Today' : `Today, ${dateLabel(0)}`) : dateLabel(d)}</text>
             </g>
           ))}
           {BREAK_LANES.map((ln, i) => {
@@ -303,15 +295,21 @@ export default function Insight({ data, go }) {
   return (
     <div className="a-insight">
       <section className="a-lead">
-        <div className="a-leadtext">
+        <header className="a-leadhead">
           <p className="a-kicker">The Day 18 check</p>
           <h1>Check every new GLP-1 start at <em>Day 18</em>, ten days before the dose steps up.</h1>
-          <p className="a-stand a-keep">The system checks each start automatically. The pharmacist works only the gaps it flags, and the prescriber still makes every dose call.</p>
+        </header>
+        <div className="a-leadtext">
+          <p className="a-stand a-keep">The system checks each start automatically. A technician clears the routine gaps it flags, a pharmacist takes the clinical calls, and the prescriber still makes every dose call.</p>
           <p className="a-stand">Dose step-ups are where starts slip. In one obesity clinic where the drug was free, only 23% of semaglutide patients reached 2.4 mg and 28% of tirzepatide patients reached 15 mg (<a href="https://pubmed.ncbi.nlm.nih.gov/40762026/" target="_blank" rel="noreferrer">Samuels 2025</a>).</p>
           <p className="a-stand">In Dana’s fictional case, the system flags a missing prescription for her next strength. Her pharmacist faxes the prescriber.</p>
           <a className="a-btn" href={DANA_REQUEST}>Open Dana’s refill request</a>
         </div>
         <Day18Line />
+        <div className="a-study-source a-leadsource">
+          <p>Doses step up every 4 weeks on the label. Wegovy injection restarts at a lower dose after 2 missed doses in a row. The prescriber decides every step.</p>
+          <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" target="_blank" rel="noreferrer">DailyMed, Wegovy label</a>
+        </div>
       </section>
       <section className="a-chapter">
         <p className="a-num">2</p>
@@ -319,10 +317,16 @@ export default function Insight({ data, go }) {
         <p className="a-stand narrow">A dose increase can require a new prescription or another approval. The days supplied on the last fill give the pharmacist a date to work back from.</p>
         <BreakStrip data={data} go={go} />
       </section>
-      <section className="a-chapter">
-        <p className="a-num">3</p>
-        <h2>Which barriers can the pharmacy <em>spot early?</em></h2>
-        <p className="a-stand narrow">The pharmacy can check its prescription file, rejected claims and shelf stock. Understanding side effects or an unaffordable copay takes a conversation with the patient.</p>
+      <section className="a-chapter a-chapter-split">
+        <div className="a-chapter-text">
+          <p className="a-num">3</p>
+          <h2>Which barriers can the pharmacy <em>spot early?</em></h2>
+          <p className="a-stand narrow">The pharmacy can check its prescription file, rejected claims and shelf stock. Understanding side effects or an unaffordable copay takes a conversation with the patient.</p>
+          <div className="a-study-source">
+            <p>{REASONS_SOURCE.text} The study cannot estimate how often starters quit, and it does not list a missing prescription as a reason. The pilot’s claims replay would count those first.</p>
+            <a href={REASONS_SOURCE.url} target="_blank" rel="noreferrer">{REASONS_SOURCE.title}</a>
+          </div>
+        </div>
         <ReasonsChart />
         <WhoSees />
       </section>
