@@ -6,4 +6,5 @@ import { execSync } from 'node:child_process';
 const sha = process.env.VERCEL_GIT_COMMIT_SHA || (() => { try { return execSync('git rev-parse HEAD').toString().trim(); } catch { return 'unknown'; } })();
 const stamp = { name: 'build-sha', transformIndexHtml: (html) => html.replace('<html lang="en">', `<html lang="en" data-build-sha="${sha}">`) };
 
-export default defineConfig({ plugins: [react(), stamp], test: { include: ['tests/**/*.test.js'] } });
+// Served at kvmadden.com/therapy-start/desk through the site's proxy. vercel.json maps the base back to the build root.
+export default defineConfig({ base: '/therapy-start/desk/', plugins: [react(), stamp], test: { include: ['tests/**/*.test.js'] } });
