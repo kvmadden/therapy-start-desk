@@ -669,6 +669,9 @@ section.ladder li.quiet .ltrack i { background: var(--quiet); }
 .a-next-then { margin: 24px 0 12px; }
 .a-next-checks > div { grid-template-columns: 1fr; gap: 4px; }
 .a-stage .a-stamp { top: auto; bottom: 112px; right: 48px; }
+/* The automatic stamp sits under the fax, never over its text. */
+.a-faxwrap .a-stamp.a-stamp-under { position: static; display: table; margin: 12px 8px 0 auto; transform: rotate(-3deg); }
+.a-original-fax .a-faxwrap .a-stamp.a-stamp-under { position: absolute; display: inline; margin: 0; }
 .a-next-links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 1181px) and (min-height: 860px) {
   .a-dana > .a-stage-col:first-child { position: sticky; top: 24px; }
