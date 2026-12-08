@@ -27,6 +27,17 @@
   "framework": "vite",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "glp1.kvmadden.com"
+        }
+      ],
+      "destination": "https://kvmadden.com/therapy-start/desk/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
