@@ -38,7 +38,7 @@ describe('Dana’s fictional injection prescription', () => {
     const origin = newEntry(patient, day, enteredAt, channel);
     const record = channel === 'Electronic'
       ? { source: 'electronic', message: { messageId: 'demo-inbox/G-301/next', requestId: origin.eventId, manual: false } }
-      : { source: 'fax', pageSha: 'f9b741b36f28d24d97d44cff4294a35c3a6ac112e26fb5bdfd9b24dc7399b654' };
+      : { source: 'fax', pageSha: 'f83fc6703a9b603edd3bd694309eb63e024254f9d3cb5f87192192f268637ff6' };
     const check = { result: 'next', checkedAt, staffId: 'RPh-12', ...record };
     const reopened = readHandoff({ ...origin, checks: [check] }, patient, day);
     expect(reopened.checks).toEqual([check]);

@@ -31,5 +31,6 @@ export const PRIORITY = [
   { key: 'now', label: 'Cannot wait', hint: 'Today, or it stops working' },
   { key: 'soon', label: 'This week', hint: 'Through Saturday' },
   { key: 'later', label: 'Later', hint: 'After this week' },
+  { key: 'auto', label: 'Automatic', hint: 'Sent with no staff step' },
   { key: 'track', label: 'On track', hint: 'Nothing to do yet' },
 ];

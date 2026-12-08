@@ -14,6 +14,9 @@ export const DANA_REQUEST = `#/desk?p=${DANA_ID}`;
 // A person steps in only when the reply is late, needs a choice, or the plan denies it. Clinical faxes stay with the pharmacist.
 const AUTO_TYPES = ['step', 'renew', 'pa'];
 export const autoSent = (a) => a.action.kind === 'fax' && AUTO_TYPES.includes(a.action.type);
+// The work list group. Automatic requests leave the deadline groups, so Cannot wait counts only what needs a person.
+// Once a reply or outreach is logged, a person owns the follow-up and it returns to the deadline groups.
+export const deskGroup = (p) => (autoSent(p.analysis) && !p.staffOwned ? 'auto' : p.analysis.priority);
 export function autoTitle(a) {
   if (!autoSent(a)) return a.action.title;
   if (a.action.type === 'pa') return 'The system asked the prescriber to update the prior authorization';
@@ -51,7 +54,7 @@ export const BARRIERS = [
 ];
 
 export function retailView(patients, timing, barrier) {
-  const inTime = (p) => timing === 'all' || p.analysis.priority === timing;
+  const inTime = (p) => timing === 'all' || deskGroup(p) === timing;
   const hasBarrier = (p, issue) => p.analysis.blockers.some((b) => issue.flags.includes(b.key));
   const selected = BARRIERS.find((issue) => issue.key === barrier);
   const cohort = selected ? patients.filter((p) => hasBarrier(p, selected)) : patients;
@@ -61,7 +64,7 @@ export function retailView(patients, timing, barrier) {
     visible: cohort.filter(inTime),
     cohortTotal: cohort.length,
     barriers: Object.fromEntries(BARRIERS.map((issue) => [issue.key, timed.filter((p) => hasBarrier(p, issue)).length])),
-    deadlines: Object.fromEntries(PRIORITY.map((g) => [g.key, cohort.filter((p) => p.analysis.priority === g.key).length])),
+    deadlines: Object.fromEntries(PRIORITY.map((g) => [g.key, cohort.filter((p) => deskGroup(p) === g.key).length])),
   };
 }
 
@@ -69,7 +72,7 @@ export function retailView(patients, timing, barrier) {
 function withWorkAction(p, title, by, blockers, weekday) {
   const action = { ...p.analysis.action, title, by };
   const priority = deskPriority({ action }, 0, weekday);
-  return { ...p, analysis: { ...p.analysis, action, priority, mustToday: priority === 'now', blockers } };
+  return { ...p, staffOwned: true, analysis: { ...p.analysis, action, priority, mustToday: priority === 'now', blockers } };
 }
 
 function retailWorkItem(p, record, weekday) {
@@ -151,7 +154,7 @@ export function useDesk(data, initial, handoff) {
   }
   const all = worklistPatients(data, handoff.entry, records);
   const view = retailView(all, filter, barrier);
-  const groups = PRIORITY.map((g) => ({ ...g, rows: view.visible.filter((x) => x.analysis.priority === g.key) })).filter((g) => g.rows.length);
+  const groups = PRIORITY.map((g) => ({ ...g, rows: view.visible.filter((x) => deskGroup(x) === g.key) })).filter((g) => g.rows.length);
   const [selected, setSelected] = useState(initial);
   const [sheet, setSheet] = useState(!!(initial && data.patients[initial]));
   const selectedId = sheet && selected ? selected : (view.visible.find(x => x.id === selected) || view.visible[0])?.id;
