@@ -306,7 +306,7 @@ export default function Insight({ data, go }) {
         <div className="a-leadtext">
           <p className="a-kicker">The Day 18 check</p>
           <h1>Check every new GLP-1 start at <em>Day 18</em>, ten days before the dose steps up.</h1>
-          <p className="a-stand a-keep">The system runs the routine checks on its own. The pharmacist handles only the gaps, and the prescriber still makes every dose call.</p>
+          <p className="a-stand a-keep">The system checks each start automatically. The pharmacist works only the gaps it flags, and the prescriber still makes every dose call.</p>
           <p className="a-stand">Dose step-ups are where starts slip. In one obesity clinic where the drug was free, only 23% of semaglutide patients reached 2.4 mg and 28% of tirzepatide patients reached 15 mg (<a href="https://pubmed.ncbi.nlm.nih.gov/40762026/" target="_blank" rel="noreferrer">Samuels 2025</a>).</p>
           <p className="a-stand">In Dana’s fictional case, the system flags a missing prescription for her next strength. Her pharmacist faxes the prescriber.</p>
           <a className="a-btn" href={DANA_REQUEST}>Open Dana’s refill request</a>
