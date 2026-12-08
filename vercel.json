@@ -1,7 +1,25 @@
 {
   "rewrites": [
-    {"source": "/demos/glp1-start-desk", "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path="},
-    {"source": "/demos/glp1-start-desk/:path*", "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path=:path*"}
+    {
+      "source": "/demos/glp1-start-desk",
+      "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path="
+    },
+    {
+      "source": "/demos/glp1-start-desk/:path*",
+      "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path=:path*"
+    },
+    {
+      "source": "/therapy-start/desk",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/therapy-start/desk/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/therapy-start/desk/:path*",
+      "destination": "/:path*"
+    }
   ],
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",

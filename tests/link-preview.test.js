@@ -8,6 +8,8 @@ const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 describe('the link preview served before the app loads', () => {
   it('shares the root identity and describes the synthetic work list', () => {
     expect(new URL(canonical).hash).toBe('');
+    expect(canonical).toBe('https://kvmadden.com/therapy-start/desk/');
+    expect(readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8')).toContain("base: '/therapy-start/desk/'");
     expect(meta('og:url')).toBe(canonical);
     expect(meta('og:title')).toBe(html.match(/<title>([^<]+)<\/title>/)?.[1]);
     expect(meta('twitter:title')).toBe(meta('og:title'));
@@ -35,7 +37,9 @@ describe('the link preview served before the app loads', () => {
     expect(meta('twitter:image')).toBe(asset.href);
     expect(meta('og:image:alt')).toMatch(/synthetic patients/);
     expect(meta('twitter:image:alt')).toBe(meta('og:image:alt'));
-    const png = readFileSync(new URL(`../public${asset.pathname}`, import.meta.url));
+    const base = new URL(canonical).pathname;
+    expect(asset.pathname.startsWith(base)).toBe(true);
+    const png = readFileSync(new URL(`../public/${asset.pathname.slice(base.length)}`, import.meta.url));
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([Number(meta('og:image:width')), Number(meta('og:image:height'))]);
   });
