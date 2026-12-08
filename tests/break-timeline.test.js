@@ -54,7 +54,7 @@ describe('the Insight lead', () => {
     const html = renderToStaticMarkup(React.createElement(Insight, { data: { order: [], patients: {} }, go: () => {} }));
     const h1 = html.match(/<h1>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, '');
     expect(h1).toBe('Check every new GLP-1 start at Day 18, ten days before the dose steps up.');
-    expect(html).toContain('The system runs the routine checks on its own.');
+    expect(html).toContain('The system checks each start automatically. The pharmacist works only the gaps it flags, and the prescriber still makes every dose call.');
     expect(html).toContain('the prescriber still makes every dose call.');
     expect(html).toContain('Checked automatically on Day 18');
     expect(html).toContain('only 23% of semaglutide patients reached 2.4 mg and 28% of tirzepatide patients reached 15 mg');
