@@ -1,8 +1,15 @@
 # Therapy Start Desk
 
-A GLP-1 start desk for the first 12 weeks of therapy, built on 32 synthetic patients. Routine requests go out on their own, and only the exceptions reach a person.
+A GLP-1 start desk for the first 12 weeks of therapy, built on 32 synthetic patients. The fictional workflow shows routine requests as automated and brings exceptions to the pharmacist.
 
-Case study and live desk: [kvmadden.com/glp1](https://kvmadden.com/glp1)
+Case study: [kvmadden.com/glp1](https://kvmadden.com/glp1). Open the [interactive desk](https://kvmadden.com/therapy-start/desk/) directly.
+
+## Explore the fictional demo
+
+- [Insight](https://kvmadden.com/therapy-start/desk/#/why) introduces the problem and the desk's approach.
+- [Work list](https://kvmadden.com/therapy-start/desk/#/desk) shows the fictional cases. Filter by action timing or retail barrier and select a row to read its next action.
+- [Example handoff](https://kvmadden.com/therapy-start/desk/#/desk?p=G-301) illustrates a simulated request and follow-up. Entries are stored in the current browser tab when session storage is available. No real prescription or request is sent.
+- [Pilot](https://kvmadden.com/therapy-start/desk/#/pilot) describes the proposed evidence plan, not measured outcomes.
 
 **The insight.** Money and supply were the leading reasons in one review of adults with overweight or obesity who discontinued injectable semaglutide or tirzepatide, without type 2 diabetes. In one health system's chart review of 288 people who stopped, 47.6% stopped for financial reasons (a denial, a coupon that ended, the cost) and 11.8% for shortage, against 14.6% for side effects ([Gasoyan et al., Obesity, December 2025](https://pubmed.ncbi.nlm.nih.gov/41039650/)). Each of those breaks has a date. Every step up is a new strength, so it needs a new prescription, often a new approval, sometimes stock the store does not carry. The prescriber and the plan each see part of that. In my experience the pharmacy often sees these breaks before the next fill. That is a hypothesis about the workflow, not a measured advantage.
 
@@ -31,6 +38,8 @@ The pharmacist never changes a dose. Every dose decision is a request to the pre
 ![Filtered to what cannot wait: a hold for possible pancreatitis](docs/img/today-now.png)
 
 ## What's checked
+
+GitHub CI installs locked dependencies, builds the synthetic data and production bundle, and runs the test suite on Node 20 and 22. These checks do not establish clinical validity or verify the hosted demo.
 
 - **Label schedules and missed-dose windows** match each label section (`tests/labels.test.js`).
 - **Rules.** Step timing, early refills carried forward, holds ahead of everything, slow-down only on moderate effects, low sugars only with insulin or a sulfonylurea, the Wegovy restart rule and its absence on the other labels, the tirzepatide contraceptive advice, the Part D weight exclusion (`tests/desk.test.js`).
