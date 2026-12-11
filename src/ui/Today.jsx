@@ -387,8 +387,8 @@ export default function Today({ data, initial, handoff }) {
             <a href="#/pilot">See how the proposed pilot would compare fills with usual care.</a>
           </details>
         </div>
-        <fieldset className="a-choice" role="radiogroup">
-          <legend>Action timing</legend>
+        <fieldset className="a-choice" role="radiogroup" aria-labelledby="action-timing-label">
+          <legend id="action-timing-label">Action timing</legend>
           <div className="a-filter">
             {[{ key: 'all', label: 'All', n: desk.view.cohortTotal }, ...PRIORITY.map((g) => ({ key: g.key, label: g.label, n: desk.view.deadlines[g.key] }))].map((f) => (
               <label key={f.key} className={desk.filter === f.key ? 'on' : ''}>
