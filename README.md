@@ -6,6 +6,8 @@ Case study: [kvmadden.com/glp1](https://kvmadden.com/glp1). Open the [interactiv
 
 ## Explore the fictional demo
 
+Use fictional information only. Do not enter real patient, prescriber or claim details. This is a workflow simulation, not a clinical decision tool.
+
 - [Insight](https://kvmadden.com/therapy-start/desk/#/why) introduces the problem and the desk's approach.
 - [Work list](https://kvmadden.com/therapy-start/desk/#/desk) shows the fictional cases. Filter by action timing or retail barrier and select a row to read its next action.
 - [Example handoff](https://kvmadden.com/therapy-start/desk/#/desk?p=G-301) illustrates a simulated request and follow-up. Entries are stored in the current browser tab when session storage is available. No real prescription or request is sent.
