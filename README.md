@@ -77,7 +77,7 @@ The proposed wait limits are median no more than two minutes worse than usual ca
 - **It has no outcome evidence yet.** The pilot is how to get it.
 - **It does not prescribe.** Without a collaborative practice agreement, every step is a prescriber request, which adds days.
 - **Its timing rules are planning rules.** A prescriber is assumed to answer a fax within 2 business days, and check-ins a few days after each step are pharmacist practice, not a label rule. The pilot measures both.
-- **It reads what the store has.** Fills, prescriptions on file, prior authorization and stock from the pharmacy system, and side effects the patient reports. No labs, weights or clinic notes.
+- **It uses bundled fictional records.** The demo represents fills, prescriptions on file, prior authorization, stock and reported side effects. It does not read a live pharmacy system, labs, weights or clinic notes.
 - **It covers four injectables.** Not oral semaglutide, orforglipron or compounded products.
 - **It does not grade severity for the pharmacist.** Mild, moderate and severe come from the conversation, and the pharmacist's judgment stays in charge.
 - **The employer case assumes no medical savings.** Prime's matched observational study found no medical-cost offset at three years. The $28.45 per paid month proxy at six points only reclassifies prior drug spend. It does not establish willingness to pay. The dated pharmacy floor is $25.98, or $27.37 at 10% higher labor. Renewal requires signed terms and an incremental-spend cap.
