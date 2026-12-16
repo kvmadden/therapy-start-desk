@@ -5,6 +5,10 @@
       "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path="
     },
     {
+      "source": "/demos/glp1-start-desk/",
+      "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path="
+    },
+    {
       "source": "/demos/glp1-start-desk/:path*",
       "destination": "https://kvmadden.com/api/demo?product=glp1-start-desk&path=:path*"
     },
@@ -38,14 +42,14 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path((?!demos/glp1-start-desk(?:/|$)).*)",
       "has": [
         {
           "type": "host",
           "value": "glp1.kvmadden.com"
         }
       ],
-      "destination": "https://kvmadden.com/therapy-start/desk/:path*",
+      "destination": "https://kvmadden.com/therapy-start/desk/:path",
       "permanent": true
     }
   ]
