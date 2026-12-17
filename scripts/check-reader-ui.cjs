@@ -7,7 +7,7 @@ if (!base) throw new Error('Pass the base URL of the build to check')
 async function checkMasthead(page, width) {
   await page.setViewportSize({ width, height: 390 })
   const brand = page.locator('.a-title')
-  for (const route of ['why', 'desk', 'plans', 'pilot']) {
+  for (const route of ['why', 'desk', 'pilot']) {
     await page.goto(base + '/#/' + route)
     await brand.waitFor()
     await page.evaluate(() => document.fonts.ready)
@@ -28,7 +28,7 @@ async function checkMasthead(page, width) {
         const rect = range.getBoundingClientRect()
         return { text: el.textContent, left: rect.left, right: rect.right }
       }))
-    assert.equal(bounds.length, 5)
+    assert.equal(bounds.length, 4)
     for (const { text, left, right } of bounds)
       assert.ok(left >= -1 && right <= width + 1, `${width}px ${route}: "${text}" at ${left}..${right}`)
   }
@@ -52,8 +52,6 @@ async function checkDanaOpening(page, width, height) {
   assert.equal(await encounter.getByRole('heading', { level: 1 }).innerText(), 'Ask Dana’s prescriber which dose to fill')
   assert.equal(await page.locator('.a-row').count(), 0, 'The direct encounter shows one patient')
   assert.match(await encounter.locator('.a-stand').innerText(), /2 days of Wegovy left/)
-  const statement = encounter.getByRole('link', { name: 'See the employer’s statement' })
-  assert.equal(await statement.getAttribute('href'), '#/plans?section=report')
   const mark = encounter.getByRole('button', { name: 'Mark fax as sent' })
   await page.evaluate(() => document.fonts.ready)
   const bounds = await mark.boundingBox()
@@ -72,9 +70,6 @@ async function checkDanaOpening(page, width, height) {
   assert.match(await receipt.innerText(), /No counseling or patient response recorded/)
   const enteredAt = await receipt.locator('time').getAttribute('datetime')
   assert.ok(Math.abs(Date.now() - Date.parse(enteredAt)) < 60_000)
-  await statement.click()
-  await page.getByRole('article', { name: 'Employer service statement' }).waitFor()
-  await page.goBack()
   await page.reload()
   await receipt.waitFor()
   assert.equal(await receipt.locator('time').getAttribute('datetime'), enteredAt)
@@ -116,33 +111,14 @@ async function checkFax(page) {
   assert.equal(await page.locator('.a-row.on .a-due').innerText(), 'fax sent')
 }
 
-async function checkEmployerStatement(page) {
+async function checkPlansRedirect(page) {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto(base + '/#/plans')
-  const openStatement = page.getByRole('link', { name: 'See the employer’s statement', exact: true })
-  await openStatement.focus()
-  await page.keyboard.press('Enter')
-  await page.waitForURL(/#\/plans\?section=report$/)
-  const report = page.getByRole('article', { name: 'Employer service statement' })
-  await report.waitFor()
-  const statementText = await report.innerText()
-  assert.match(statementText, /6 member-months × \$30/)
-  assert.equal(await report.locator('.statement-total strong').innerText(), '$180')
-  assert.equal(await report.locator('.statement-activity .statement-marks i').count(), 9)
-  assert.equal(await report.locator('.statement-billing .statement-marks i').count(), 6)
-  assert.match(statementText, /2 requests await a prescriber reply/)
-  const audit = report.locator('summary')
-  await audit.focus()
-  await page.keyboard.press('Enter')
-  assert.match(await report.locator('details[open]').innerText(), /8 roster entries − 1 unenrolled − 1 past month 3 = 6 billable member-months/)
-  assert.equal(await report.locator('a[href*="desk"]').count(), 0)
+  const heading = page.locator('h1').first()
+  await heading.waitFor()
+  assert.match(await heading.innerText(), /Who pays, and\s+how to prove it first\./)
+  assert.equal(await page.locator('.a-nav a[aria-current="page"]').getAttribute('href'), '#/pilot')
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  await page.reload()
-  await report.waitFor()
-  assert.equal(await report.innerText(), statementText)
-  await page.goBack()
-  await openStatement.waitFor()
-  assert.equal(await page.getByRole('slider').count(), 1)
 }
 
 async function checkTooltipBox(tip) {
@@ -236,7 +212,7 @@ async function checkTimeline(page) {
       ...[320,390,430,760,761,768,844,1024,1440].map(w => [`Masthead at ${w}px`, page => checkMasthead(page,w)]),
       ...[[1440,900],[430,932],[390,844]].map(([w,h]) => [`One-click Dana encounter at ${w}px`, page => checkDanaOpening(page,w,h)]),
       ['Synthetic fax in screen and print', checkFax],
-      ['Employer statement and roster reconciliation', checkEmployerStatement],
+      ['Retired #/plans route lands on Pilot', checkPlansRedirect],
       ['Timeline hover and keyboard', checkTimeline],
       ['Narrow chart notes and dated work items', checkChartNotes],
     ]) {

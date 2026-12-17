@@ -598,47 +598,9 @@ section.ladder li.quiet .ltrack i { background: var(--quiet); }
 .a-handoff .a-method { margin-top: 16px; }
 .a-handoff .a-method dl { margin-top: 12px; }
 
-/* Monthly statement: contacts and invoice units have separate shapes, labels and sources. */
-.statement-link, .statement a { display: inline-flex; min-height: 44px; align-items: center; }
+/* Action link inside patient detail */
+.statement-link { display: inline-flex; min-height: 44px; align-items: center; }
 .app .statement-link { text-decoration-color: var(--ink2); }
-.a-carry .page.statement { max-width: 1120px; }
-.statement-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; border-bottom: 2px solid var(--ink); padding-bottom: 24px; }
-.statement p { max-width: 65ch; }
-.statement-head p { margin: 0; }
-.statement-head h1 { margin: 8px 0 12px; }
-.statement-period, .statement-total > span:first-child { color: var(--mute); font-size: 14px; font-weight: 600; }
-.statement-total { display: grid; justify-items: end; align-content: end; font-size: 15px; }
-.statement-total strong { font: 500 64px/1.1 var(--serif); color: var(--money); font-variant-numeric: lining-nums tabular-nums; }
-.statement-books { display: grid; grid-template-columns: 1fr 1fr; padding: 24px 0; border-bottom: 1px solid var(--rule); }
-.statement-books section:first-child { padding-right: 32px; }
-.statement-books section + section { border-left: 1px solid var(--rule); padding-left: 32px; }
-.statement-books h2, .statement-outcome h2 { margin-bottom: 8px; }
-.statement-books p { margin: 12px 0 0; color: var(--ink2); }
-.statement-count { display: flex; align-items: baseline; gap: 8px; }
-.statement-count strong { font: 500 40px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
-.statement-activity .statement-count strong { color: var(--paper); }
-.statement-billing .statement-count strong { color: var(--money); }
-.statement-units { list-style: none; padding: 0; margin: 16px 0; }
-.statement-units li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
-.statement-units b { font: 500 16px var(--mono); }
-.statement-marks { display: flex; flex-wrap: wrap; gap: 4px; }
-.statement-marks i { width: 12px; height: 12px; background: var(--money); }
-.statement-activity .statement-marks i { border-radius: 50%; background: var(--paper); }
-.statement-audit { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--ink); }
-.statement-audit dl { padding: 8px 0 16px; }
-.statement-outcome { padding: 32px 0 16px; }
-.statement-outcome .a-chart-notes { margin: 16px 0 8px; }
-.statement-outcome p { margin: 8px 0; }
-@media (max-width: 760px) {
-  .statement-head, .statement-books { display: block; }
-  .statement-total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; justify-items: start; gap: 0 8px; margin-top: 16px; }
-  .statement-total > strong { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 48px; }
-  .statement-books { padding: 0; }
-  .statement-books section:first-child, .statement-books section + section { padding: 16px 0; }
-  .statement-books section + section { border-left: 0; border-top: 1px solid var(--rule); }
-  .statement-count strong { font-size: 32px; }
-  .statement-outcome .a-chart-notes > div { grid-template-columns: 1fr; gap: 4px; }
-}
 
 /* Stage: a one-screen layout with no scrolling. Dana's request (#/desk?p=G-301) and the showcase (?showcase=1)
    both use it. The original request and the next action each follow their own content height. */

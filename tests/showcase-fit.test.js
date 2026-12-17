@@ -66,6 +66,16 @@ describe.skipIf(!pw)('one-screen pages fit without scrolling', () => {
     }, 30000);
   }
 
+  it('routes #/plans to Pilot', async () => {
+    const page = await open('#/plans', 1440, 900);
+    try {
+      expect(await page.locator('h1').first().innerText()).toMatch(/Who pays, and\s+how to prove it first\./);
+      expect(await page.locator('.a-nav a[aria-current="page"]').getAttribute('href')).toBe('#/pilot');
+    } finally {
+      await page.close();
+    }
+  });
+
   it('shows a hand only when the retail handoff can be saved', async () => {
     const page = await open('#/desk?p=G-315', 1440, 900);
     try {
