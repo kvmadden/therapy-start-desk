@@ -26,8 +26,11 @@ describe('no simulated outcome claims', () => {
     });
   }
   it('every quoted study number in the app names its source', async () => {
-    const { WHY_STOP, ANCHORS } = await import('../src/engine/payer.js');
-    for (const x of [...WHY_STOP, ...ANCHORS]) expect(x.url, x.text).toMatch(/^https:\/\//);
+    const { STOP_STUDY, SOURCES } = await import('../src/engine/sources.js');
+    for (const x of [STOP_STUDY, ...Object.entries(SOURCES).filter(([k]) => k !== 'practice').map(([, v]) => v)]) {
+      expect(x.url, x.title).toMatch(/^https:\/\//);
+    }
+    expect(SOURCES.practice.url).toBeNull();
   });
 });
 

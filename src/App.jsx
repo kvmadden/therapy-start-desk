@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import Today from './ui/Today.jsx';
 import Insight from './ui/Insight.jsx';
 import Pilot from './ui/Pilot.jsx';
-import Showcase, { showcaseRequested } from './ui/Showcase.jsx';
+import Showcase from './ui/Showcase.jsx';
 import { setToday } from './ui/format.js';
 import { DANA_ID, TABS } from './ui/deskState.js';
+import { parseRoute } from './ui/route.js';
 import { useDanaHandoff } from './ui/danaHandoff.js';
 import data from './data/desk.json';
 
@@ -13,14 +14,7 @@ setToday(data.store.today);
 // ?showcase=1 holds until the reader follows a link. A hash route can also carry it.
 const START_HASH = window.location.hash;
 
-const readRoute = () => {
-  const [t, q] = window.location.hash.replace(/^#\/?/, '').split('?');
-  // The old employer page now lives in the pilot's buyer section.
-  const tab = t === 'today' ? 'desk' : t === 'plans' ? 'pilot' : TABS.some((x) => x.key === t) ? t : 'why';
-  const params = new URLSearchParams(q);
-  const showcase = showcaseRequested('', window.location.hash) || (showcaseRequested(window.location.search) && window.location.hash === START_HASH);
-  return { tab: showcase ? 'desk' : tab, patient: params.get('p'), showcase };
-};
+const readRoute = () => parseRoute(window.location.hash, window.location.search, START_HASH);
 
 function Masthead({ tab, note }) {
   return (
